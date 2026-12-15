@@ -1,0 +1,14 @@
+Python 3.12.13 NumPy 2.5.1
+Reference precision 70 decimal digits
+orientation.py SHA256 5a5686db096e529fdc54b1603c7134728308f5451440a81b9696dde76fabedc3
+full.py SHA256 bcc336a853d4783c904894a7ed9b2dd269bfaef736ec30387d88862605740081
+HTML SHA256 2ce3fe9c6c002a96c50049858b0612f4628357abe782ce08c866eeb6a6ab7973
+Browser chrome 158.0.8127.108
+Numerical counts {"kerrCircles":75,"kerrPoints":1500,"criticalNodes":35,"realMatrices":245}
+Maximum |difference|/max(1,|reference|) {"r_imag":2.0543372204305177e-16,"winding":0,"f_over_r":2.4403742915346527e-13,"k_over_r":2.2278225727933014e-14,"unwrapped_peak_shift":1.8496315590255108e-13,"lobe_maximum":3.9112724971996814e-16,"r_real":6.331740687315346e-15,"KN_node":1.1213252548714081e-14,"KN_physical_matrix":1.432187701766452e-14,"axis_ratio":9.331944939017234e-15,"KN_null":1.1379786002407855e-14,"charge_reversal":0}
+Browser checks {"csv":2,"completedScan":true,"layouts":115,"controls":true,"touch":true,"urlRoundTrips":12,"invalidInputs":5,"attachmentReplayMatches":true,"errors":0,"externalRequests":0}
+Browser msedge 159.0.4402.55
+Numerical counts {"kerrCircles":75,"kerrPoints":1500,"criticalNodes":35,"realMatrices":245}
+Maximum |difference|/max(1,|reference|) {"r_imag":2.0543372204305177e-16,"winding":0,"f_over_r":2.4403742915346527e-13,"k_over_r":2.2278225727933014e-14,"unwrapped_peak_shift":1.8496315590255108e-13,"lobe_maximum":3.9112724971996814e-16,"r_real":6.331740687315346e-15,"KN_node":1.1213252548714081e-14,"KN_physical_matrix":1.432187701766452e-14,"axis_ratio":9.331944939017234e-15,"KN_null":1.1379786002407855e-14,"charge_reversal":0}
+Browser checks {"csv":2,"completedScan":true,"layouts":115,"controls":true,"touch":true,"urlRoundTrips":12,"invalidInputs":5,"attachmentReplayMatches":true,"errors":0,"externalRequests":0}
+PASS

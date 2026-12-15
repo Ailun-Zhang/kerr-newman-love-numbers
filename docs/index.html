@@ -1,0 +1,1598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Alan Zhang">
+<meta name="description" content="Explore how a rotating black hole responds to a quadrupole and an octupole. Trace the peak reversal on Kerr and the lost combination of mass and electric tides on Kerr–Newman.">
+<meta name="theme-color" content="#faf9f5">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cubic Love Numbers of Kerr–Newman Black Holes">
+<meta property="og:description" content="Interactive figures by Alan Zhang. Turn an applied tidal field, follow a resonant peak and find a cancellation of mass and electric moments.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23faf9f5%22%2F%3E%3Cpath%20d%3D%22M55%2032C55%2041%2036%2037%2023%2052C11%2062%207%2049%2017%2032C7%2015%2011%202%2023%2012C36%2027%2055%2023%2055%2032Z%22%20fill%3D%22%23d2e8f1%22%20stroke%3D%22%23006ba4%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%225%22%20fill%3D%22%23152930%22%2F%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2232%22%20r%3D%224.5%22%20fill%3D%22%23de9710%22%20stroke%3D%22%23152930%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
+<title>Cubic Love Numbers of Kerr–Newman Black Holes · Interactive figures</title>
+<style>
+:root {
+  --paper:#faf9f5; --ink:#152930; --muted:#4d626a; --rule:#c5cfcb; --faint:#e5ebe7;
+  --cold:#006ba4; --hot:#b64b1c; --gold:#926006; --charge:#ae381f;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Segoe UI","Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC",sans-serif;
+  --math:"Cambria Math",Cambria,"Times New Roman",serif;
+  --accent:var(--cold);
+}
+* {box-sizing:border-box}
+html {font:16px/1.46 var(--sans); color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums; -webkit-text-size-adjust:100%}
+body {margin:0; padding:0 clamp(16px,3.6vw,65px) 3rem}
+main,header,footer {max-width:1240px;margin:auto}
+p,h1,h2,h3,figure,dl,dd {margin:0}
+button,input {font:inherit; color:inherit;accent-color:var(--accent)}
+button {appearance:none;cursor:pointer;border:1px solid var(--rule);border-radius:4px;background:transparent;line-height:1.2;min-height:35px;padding:.44rem .76rem;font-size:.9rem;transition:color .12s,background .12s}
+button:disabled {opacity:.47;cursor:default}
+button[aria-pressed=true],.primary {color:#fff;background:var(--ink);border-color:var(--ink)}
+button:not(:disabled):hover {border-color:var(--ink);background:#e4ecea;color:var(--ink)}
+button:active:not(:disabled) {transform:translateY(1px)}
+.segment button[aria-pressed=true]:hover,button.primary:hover,main button[aria-pressed=true]:hover {color:#fff;background:#26424a}
+:focus-visible {outline:3px solid #00759c;outline-offset:3px}
+[hidden] {display:none!important}
+sub,sup {font-size:.71em;line-height:0}
+i,.math {font-family:var(--math)}
+.math {font-size:1.1em}
+output {font-variant-numeric:tabular-nums}
+strong {font-weight:600}
+header {display:flex;align-items:center;justify-content:space-between;gap:1.35rem;border-bottom:1px solid var(--rule);min-height:68px}
+.eyebrow,.caption-label,dt {font-size:.73rem;font-weight:650;line-height:1.4;letter-spacing:.105em;text-transform:uppercase;color:var(--muted)}
+.eyebrow {color:var(--ink);line-height:1.3;letter-spacing:.145em}
+.section-switch {display:flex;align-self:stretch;gap:1.35rem}
+.section-switch button {position:relative;border:0;border-radius:0;padding:0 .1rem;line-height:1.4;color:var(--muted);font-size:.95rem;background:none}
+.section-switch button:hover {background:none}
+.section-switch button[aria-pressed=true] {color:var(--ink);font-weight:600}
+.section-switch button[aria-pressed=true]::after {content:"";background:var(--ink);height:3px;position:absolute;bottom:-1px;left:0;right:0}
+.section-switch small {font-size:.8rem;color:var(--muted);margin-right:.36rem}
+.segment {display:inline-flex;align-items:stretch}
+.segment button {margin:0;border-radius:0;white-space:nowrap}
+.segment button:first-child {border-radius:4px 0 0 4px}
+.segment button:last-child {border-radius:0 4px 4px 0}
+.segment button+button {margin-left:-1px}
+.segment button[aria-pressed=true] {z-index:1}
+.lang button {padding:.375rem .7rem;font-size:.84rem}
+.intro {display:flex;gap:1.5rem;align-items:center;justify-content:space-between;padding:1.55rem 0 1.4rem}
+h1,h2 {font:normal clamp(2rem,3.4vw,3.12rem)/1.1 var(--serif);letter-spacing:-.038em;text-wrap:balance}
+h2 {font-size:clamp(1.7rem,2.3vw,2.15rem);letter-spacing:-.025em}
+:lang(zh) h1,:lang(zh) h2 {font-family:"Songti SC",SimSun,var(--serif);letter-spacing:0;font-weight:600}
+.intro p {max-width:75ch;font-size:1.015rem;color:var(--muted);margin-top:.52rem;text-wrap:pretty}
+.intro .result {min-width:236px;padding-left:1.6rem;border-left:1px solid var(--rule);line-height:1.18}
+.result strong {display:block;font:normal 2.4rem/1.18 var(--serif);color:var(--accent);white-space:nowrap;letter-spacing:-.03em;margin:.12rem 0}
+.result .caption-label {display:block}
+.result .status {font-size:.94rem;color:var(--muted)}
+.toolbar {display:grid;grid-template-columns:1fr 1fr;gap:3.25rem;align-items:center;padding:.92rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.tool {min-width:0;display:flex;align-items:center;gap:.9rem}
+.tool label,.tool .numeric {font-size:.9rem;font-weight:600}
+.tool label,.numeric {display:block;white-space:nowrap}
+.tool label output,.numeric output {color:var(--accent);margin-left:.25rem}
+.tool input {flex:1;min-width:45px}
+.intensity {opacity:.66}
+.toolbar .segment button {font-size:.87rem;padding:.48rem .66rem}
+input[type=range] {-webkit-appearance:none;appearance:none;height:32px;width:100%;background:none;cursor:pointer;touch-action:pan-y;margin:0;min-width:0}
+input[type=range]::-webkit-slider-runnable-track {height:4px;background:#cad5d4;border-radius:3px}
+input[type=range]::-moz-range-track {height:4px;background:#cad5d4;border-radius:3px}
+input[type=range]::-webkit-slider-thumb {-webkit-appearance:none;appearance:none;width:18px;height:18px;border:2px solid var(--paper);border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px var(--accent);margin-top:-7px}
+input[type=range]::-moz-range-thumb {width:14px;height:14px;border:2px solid var(--paper);border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+input[type=range]:disabled {cursor:default}
+.k-plate,.q-plate {display:grid;grid-template-columns:repeat(3,1fr);position:relative;padding-top:1.2rem}
+.pane {min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;position:relative}
+.pane+.pane {border-left:1px solid var(--rule)}
+h3 {font:normal 1.24rem/1.25 var(--serif);letter-spacing:-.018em}
+h3 small {font-size:1rem;color:var(--muted);margin-left:.34rem;font-family:var(--math)}
+.pane h3 {padding:0 .3rem}
+.graph {position:relative;display:block;width:min(100%,336px);aspect-ratio:324/258;margin:.25rem auto .05rem}
+.graph>svg,.graph>canvas,.chart>svg,.chart>canvas {position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+svg {overflow:visible;pointer-events:none}
+svg text {font-family:var(--sans);font-size:14px;fill:var(--muted)}
+svg .symbol {font:italic 17px var(--math);fill:var(--ink)}
+svg .num {font:15px var(--math);fill:var(--muted)}
+svg .key {font:17px var(--math);fill:var(--ink)}
+.pane figcaption {font-size:.88rem;color:var(--muted);line-height:1.55;max-width:98%;margin-top:auto}
+.drag {touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.drag:active {cursor:grabbing}
+.gold-dot,.grey-dot,.track-dot {width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:0;margin-right:.24rem;background:#ce8e09}
+.grey-dot {background:#697984;margin-left:.7rem}
+.track-dot {border:2px solid var(--ink);background:#fff}
+.wheel {cursor:grab}
+#coeffValue,#peakValue,.mono {font-family:var(--math);font-size:1.04rem}
+.flow {display:flex;align-items:center;gap:1.25rem;margin:1rem 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.75rem 0}
+.flow .slide {display:flex;align-items:center;gap:1rem;flex:1}
+.flow .stepper {display:flex;gap:.4rem;align-items:center}
+.flow button {min-height:40px;white-space:nowrap}
+.flow label {font-size:1.13rem;font-family:var(--math);font-weight:normal;min-width:5.7rem}
+.flow label output {font-weight:600;color:var(--accent)}
+#play {min-width:8.6rem;display:flex;align-items:center;justify-content:center;gap:.54rem}
+.flow button.angle-end {font-family:var(--math);font-size:.92rem;border-color:transparent;min-height:34px;min-width:32px;padding:.19rem .35rem}
+#kView .flow .slide {column-gap:.65rem}
+#kView .flow .slide input {width:0;flex:auto;min-width:46px}
+#play svg {width:14px;height:14px}
+#psi {--accent:var(--gold)}
+#resetK,#resetQ {border-color:transparent}
+.note {font-size:.9rem;color:var(--muted);line-height:1.55}
+.read {display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;margin-top:.87rem}
+.read p {max-width:73ch}
+.options {display:flex;align-items:flex-start;gap:.45rem 1.3rem;flex-wrap:wrap;flex-shrink:0}
+#drivers {margin-top:.9rem;padding:.8rem 0;border-block:1px solid var(--rule)}
+.sum {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.sum div {display:flex;flex-direction:column;gap:.28rem}
+.sum .math {line-height:1.45}
+.sum strong {color:var(--term);font:600 1rem/1.4 var(--math)}
+.sum strong::before {display:inline-block;margin-right:.32rem;content:"→";font:600 1.25rem/1 var(--math)}
+.sum small {font-size:.83rem;color:var(--muted)}
+#termNote {margin-top:.68rem}
+@media(max-width:1120px){
+  .options {flex-direction:column}
+}
+@media(max-width:760px){
+  .options {flex-direction:row;gap:.25rem .9rem;max-width:100%}
+  #drivers {order:3}
+  .sum {grid-template-columns:1fr;gap:.6rem}
+  .sum div {display:grid;grid-template-columns:1fr 1fr;gap:.2rem .7rem}
+  .sum div .math {grid-row:1;grid-column:2;text-align:right;white-space:nowrap}
+  .sum small {grid-column:1/-1}
+}
+@media(max-width:380px){
+  .sum div .math {font-size:1rem}
+}
+.read strong {color:var(--ink)}
+.check {font-size:.89rem;cursor:pointer;display:flex;align-items:center;gap:.32rem;white-space:nowrap}
+.check input {width:20px;height:20px;flex-shrink:0;margin:0}
+@media(pointer:coarse){.check{min-height:40px}}
+.overview {display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:1.65rem 0 .68rem}
+.overview h3 {font-size:1.36rem}
+.legend {display:inline-flex;align-items:center;gap:.45rem;font-size:.81rem;color:var(--muted);white-space:nowrap}
+.swatch {display:inline-block;width:112px;height:9px;border-radius:1px;background:linear-gradient(to right,#ae6128,#f9f8f3,var(--accent))}
+.chart {width:100%;position:relative;display:block}
+#track {height:212px}
+.figfoot {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.89rem;margin:.43rem 0 0}
+.download {padding:.22rem 0;min-height:30px;border:0;border-bottom:1px solid var(--rule);border-radius:0;color:var(--ink);white-space:nowrap}
+.chapter {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:3.1rem;margin:2.1rem 0 1.8rem;padding-top:1.65rem;border-top:1px solid var(--ink)}
+.chapter p {font-size:.965rem;color:var(--muted);max-width:64ch;margin:.6rem 0 1rem}
+#phase,#threshold {height:318px}
+.chapter .info {padding:.1rem 0 0}
+.info h3 {font-size:1.52rem;margin-bottom:.7rem}
+.info .keyline {border-top:1px solid var(--rule);padding:.73rem 0;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.keyline p {margin:0;font-size:.9rem}
+.keyline button {padding:.52rem .7rem;min-width:8.2rem;white-space:nowrap}
+.keyline strong {display:block;color:var(--ink)}
+.info .current {color:var(--accent);font-weight:600;padding-top:.35rem;font-size:1rem}
+a {color:inherit}
+details {border-block:1px solid var(--rule);padding:.99rem 0 1.05rem}
+summary {cursor:pointer;width:fit-content;font-size:1.03rem;font-weight:600}
+.eqgrid {display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding-top:1.1rem}
+.eqgrid p {margin:.51rem 0;font-size:.935rem;color:var(--muted)}
+.eqgrid .eq {font-size:1.12rem;line-height:1.7;font-family:var(--math);color:var(--ink);overflow-wrap:anywhere}
+.eqgrid .wide {grid-column:1/-1}
+footer {display:flex;align-items:baseline;gap:1.4rem;justify-content:space-between;color:var(--muted);margin-top:1.3rem;font-size:.87rem}
+footer p {max-width:98ch}
+footer small {min-width:max-content}
+.q-plate {grid-template-columns:repeat(4,1fr)}
+.q-plate .pane h3 {font-family:var(--math);letter-spacing:0;font-size:1.15rem}
+.q-plate .pane figcaption {font-size:.86rem;min-height:1.68rem}
+.q-plate .graph {aspect-ratio:1.1;max-width:297px}
+#qView {--accent:#254f78}
+.q-plate .selected {color:var(--charge)}
+.q-plate .graph svg .symbol {font-size:17px}
+#qView .result .status span {white-space:nowrap}
+#qView .result .ratio-hero {display:block;margin-top:.3rem;color:var(--ink)}
+#qView .stack .tool {min-width:0}
+#qView .stack .tool button {white-space:nowrap}
+#qView .toolbar .tool button {white-space:nowrap}
+#qView .toolbar .tool label {min-width:auto}
+#rVal {min-width:3rem}
+.caption-action {white-space:nowrap}
+#return {margin-top:.5rem}
+@media(max-width:900px) and (min-width:541px) {
+  #qView .toolbar .tool:nth-child(2)>button {grid-column:1/-1;grid-row:1;min-height:38px}
+}
+@media(max-width:760px) {
+  #qView .result .ratio-hero {margin-top:0}
+  .k-plate .pane:first-child .graph svg .symbol,.k-plate .pane:last-child .graph svg .symbol {font-size:20px}
+  .q-plate .graph svg .symbol {font-size:19px}
+}
+@media(max-width:430px) {
+  .caption-action {display:block}
+  .caption-action .sep {display:none}
+  #qView .toolbar .tool:nth-child(2)>button {grid-column:2;grid-row:1}
+  #qView .result .caption-label {width:100%}
+  #qView .result .status {font-size:.88rem}
+  #qView .result .ratio-hero {width:auto}
+  .k-plate .pane:first-child .graph svg .symbol,.k-plate .pane:last-child .graph svg .symbol {font-size:22px}
+  .q-plate .graph svg .symbol {font-size:20px}
+}
+@media(max-width:365px) {
+  #qView .toolbar .tool:nth-child(2)>button {grid-column:1/-1;grid-row:2}
+}
+#qView .toolbar {gap:2.2rem}
+#qView .tool {gap:.7rem}
+#qView .tool label {min-width:7.9rem}
+#qView .stack {display:grid;grid-template-columns:1fr 1fr;gap:2.2rem}
+#qView .stack .tool {border-bottom:1px solid var(--rule);padding:.7rem 0}
+#qView .result {min-width:260px}
+#qView .result strong {font-size:1.94rem}
+#qView .flow {margin-top:1.2rem}
+#qView .flow .slide label {min-width:5.8rem}
+#qView .flow .segment {align-self:center}
+.ratio-table>div {padding:.64rem 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:.85rem;align-items:center}
+dt {font-size:.845rem;width:47%;letter-spacing:.018em;text-transform:none}
+dd {text-align:right;font:1.12rem/1.35 var(--math)}
+#cbar {width:140px;height:11px;background:linear-gradient(to right,#f3f6f3,#4a7fac)}
+#qView .overview {margin-top:.75rem}
+.qmark {color:var(--charge);font-weight:600}
+#qView .read p {max-width:85ch}
+#qView .chapter {margin-top:1.65rem}
+#qView .chapter .info p {margin-bottom:.85rem}
+#qView .note.last {font-size:.89rem}
+noscript {display:block;margin:2rem 0}
+@media(min-width:1550px){.graph {width:min(100%,382px)} html{font-size:17px}}
+@media(max-width:1140px) {
+  header {gap:1rem}
+  .eyebrow {letter-spacing:.1em}
+  .section-switch {gap:1rem}
+  .toolbar {gap:1.65rem}
+  .tool {gap:.7rem}
+  .toolbar .segment button {padding:.42rem .51rem;font-size:.84rem}
+  .intro .result {min-width:212px}
+  .flow {gap:.9rem}
+  .chapter {gap:2rem}
+  #qView .toolbar .tool {flex-wrap:wrap}
+  #qView .toolbar .tool .segment {width:auto}
+  #qView .tool label {min-width:auto}
+  #qView .flow {flex-wrap:wrap}
+}
+@media(max-width:900px) {
+  .section-switch small {display:none}
+  .tool {display:grid;grid-template-columns:max-content 1fr;row-gap:.12rem}
+  .tool .segment {grid-column:1/-1;grid-row:1;justify-self:stretch}
+  .tool .segment button {flex:1;min-height:38px}
+  .tool label,.tool .numeric {font-size:.885rem}
+  .chapter {grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:1.4rem}
+  .chapter .keyline {flex-wrap:wrap}
+  .flow .stepper {gap:.24rem}
+  .flow .stepper button {padding:.44rem .5rem}
+  #qView .toolbar,#qView .stack {gap:1.15rem}
+  #qView .stack .tool {grid-template-columns:max-content 1fr;column-gap:.6rem}
+  #qView .stack .tool input {grid-column:1/-1;grid-row:2}
+  #qView .stack .tool button {justify-self:end}
+  #qView .flow .slide {flex-basis:50%}
+  #qView .flow .segment {margin:auto}
+  #qView .flow .segment button {min-height:38px}
+  .q-plate .pane h3 {font-size:1.04rem}
+}
+@media(max-width:760px) {
+  html {font-size:15px}
+  header {min-height:0;display:grid;grid-template-columns:1fr max-content;row-gap:.4rem;padding-top:.7rem}
+  .section-switch {grid-area:2/1/3/-1;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .section-switch button {min-height:43px}
+  .section-switch small {display:inline-block}
+  .intro {align-items:flex-start;gap:1rem;flex-direction:column;padding:1.2rem 0 .95rem}
+  .intro .result,#qView .result {border-left:0;border-top:1px solid var(--rule);display:flex;width:100%;gap:.72rem;align-items:center;padding:.65rem 0 0;justify-content:flex-start;flex-wrap:wrap}
+  .result strong,#qView .result strong {font-size:1.65rem}
+  .result .caption-label {font-size:.69rem;letter-spacing:.068em}
+  .result .status {font-size:.88rem}
+  .intro p {font-size:.98rem}
+  .toolbar {padding:.75rem 0;gap:1rem}
+  .k-plate {grid-template-columns:1fr 1fr;row-gap:1.15rem}
+  .k-plate .pane:nth-child(2) {grid-row:2;grid-column:1/-1;border-left:0;border-top:1px solid var(--rule);padding-top:.97rem}
+  .k-plate .pane:nth-child(2) .graph {max-width:295px}
+  .k-plate {display:contents}
+  #kView {display:flex;flex-direction:column}
+  #kView .intro {order:0}
+  #kView .toolbar {order:1}
+  .mobile-plate {order:2;display:grid;grid-template-columns:1fr 1fr;row-gap:1rem;padding-top:.97rem}
+  .mobile-plate .flow {grid-column:1/-1;grid-row:2;margin:0;flex-wrap:wrap}
+  .k-plate .pane:nth-child(2) {grid-row:3;border-top:0;padding-top:0}
+  #kView>.read {order:3}
+  #kView>.overview {order:4}
+  #kView>#track {order:5}
+  #kView>.figfoot {order:6}
+  #kView>.chapter {order:7}
+  #kView>details {order:8}
+  .pane h3 {font-size:1.12rem}
+  .pane h3 small {font-size:.91rem;margin-left:.21rem}
+  .pane figcaption {font-size:.84rem}
+  .flow {gap:.7rem;flex-wrap:wrap}
+  .flow .slide,#qView .flow .slide {flex:1 0 100%;order:-1}
+  .flow .stepper {margin-left:auto;gap:.45rem}
+  .flow .stepper button {min-width:49px}
+  #play {min-width:7.4rem;padding:.44rem .5rem}
+  #resetK {padding:.4rem}
+  .read {flex-wrap:wrap;row-gap:.7rem}
+  .check {white-space:normal}
+  .overview {gap:.6rem;flex-wrap:wrap}
+  .overview h3 {font-size:1.24rem}
+  .legend {gap:.34rem}
+  .swatch {width:84px}
+  #track {height:207px}
+  .chapter {display:block}
+  .chapter .info {margin-top:1.3rem}
+  #phase,#threshold {height:270px}
+  .eqgrid {display:block}
+  .eqgrid>div+div {padding-top:.6rem}
+  .figfoot,footer {flex-wrap:wrap;row-gap:.5rem}
+  .q-plate {grid-template-columns:1fr 1fr;row-gap:1rem}
+  .q-plate .pane:nth-child(2) {order:3}
+  .q-plate .pane:nth-child(3) {order:2}
+  .q-plate .pane:nth-child(4) {order:4}
+  .q-plate .pane:nth-child(2) {border-left:0}
+  .q-plate .pane h3 {font-size:1.1rem}
+  .q-plate .graph {max-width:239px}
+  .q-plate .pane figcaption {font-size:.81rem}
+  #qView .stack .tool button {font-size:.86rem;min-height:37px}
+  #qView .toolbar,#qView .stack {gap:1rem}
+  #qView .flow .segment {width:100%}
+  #qView .flow .segment button {flex:1}
+}
+@media(max-width:540px) {
+  .eyebrow {font-size:.66rem;letter-spacing:.063em}
+  .section-switch {grid-template-columns:1fr 1.25fr}
+  .section-switch button {font-size:.89rem}
+  .section-switch small {font-size:.73rem;margin-right:.23rem}
+  .toolbar {grid-template-columns:1fr;gap:.53rem}
+  .tool {grid-template-columns:1fr max-content;column-gap:.7rem;row-gap:.13rem}
+  .tool .segment {grid-column:2;grid-row:1;justify-self:end}
+  .tool .segment button {font-size:.85rem;padding:.45rem .65rem;min-height:36px}
+  .tool label,.tool .numeric {grid-column:1;grid-row:1;font-size:.95rem}
+  .tool input {grid-column:1/-1;grid-row:2}
+  .tool+.tool {padding-top:.33rem;border-top:1px solid var(--faint)}
+  .pane h3 {font-size:1.04rem}
+  .pane h3 small {display:block;font-size:.92rem;margin-top:.09rem}
+  .pane figcaption {font-size:.81rem}
+  .pane .graph {margin-top:.02rem}
+  #peakValue {font-size:.93rem}
+  .result .status {font-size:.84rem}
+  .intro .result,#qView .result {gap:.38rem .68rem}
+  #qView .toolbar .tool {display:grid;gap:.14rem}
+  #qView .stack {display:block}
+  #qView .stack .tool {grid-template-columns:1fr max-content;row-gap:0;padding:.45rem 0}
+  #qView .stack .tool button {grid-column:2;grid-row:1}
+  #qView .toolbar {gap:.3rem}
+  #qView .toolbar .tool .segment {grid-column:2;grid-row:1}
+  #qView .toolbar .segment button {padding:.45rem .5rem}
+  #qView .flow .segment button {padding:.44rem .34rem;font-size:.83rem}
+  #qView .result strong {font-size:1.42rem}
+  #qView .flow {margin-top:.65rem}
+  #qView .tool label {font-size:.92rem}
+  #qView .q-plate .pane h3 {font-size:1.02rem}
+  .lang button {font-size:.84rem;padding:.39rem .5rem}
+}
+@media(max-width:365px) {
+  body {padding-inline:12px}
+  .section-switch small {display:none}
+  .eyebrow {max-width:15rem}
+  .tool .segment button {padding:.42rem .4rem}
+  .stepper button {font-size:.835rem}
+  .flow .stepper button {min-width:43px}
+  #play {min-width:6.45rem}
+  .flow {gap:.4rem}
+  #qView .toolbar .tool .segment {grid-row:2;grid-column:1/-1;justify-self:stretch}
+  #qView .toolbar .tool input {grid-row:3}
+  #qView .toolbar .tool label {grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media print {
+  html {font-size:11pt}
+  body {padding:0;background:white}
+  header,.flow,.download,.check {display:none}
+  details,.chapter,.k-plate,.q-plate,.chart {break-inside:avoid}
+  button[aria-pressed=true] {color:var(--ink);background:white;border-color:var(--ink)}
+  .chapter {display:grid;grid-template-columns:1.35fr 1fr}
+  .k-plate,.q-plate {display:grid;grid-template-columns:repeat(3,1fr)}
+}
+
+/* Reader edition */
+header {display:grid;grid-template-columns:minmax(250px,1fr) auto max-content max-content;gap:1rem 1.4rem;padding:.78rem 0;min-height:82px}
+.byline {font-size:.82rem;line-height:1.4;color:var(--muted)}
+.byline .sep {padding-inline:.19rem;color:#71898c}
+.paper-title {font:normal 1.16rem/1.24 var(--serif);letter-spacing:-.015em;color:var(--ink);margin-bottom:.2rem;text-wrap:balance}
+.section-switch {gap:1.15rem;grid-column:2;grid-row:1}
+.section-switch button[aria-pressed=true]::after {bottom:calc(-.78rem - 1px)}
+.lang {grid-column:4;grid-row:1;justify-self:end}
+#share {display:flex;align-items:center;gap:.48rem;grid-column:3;grid-row:1;font-size:.88rem;border-color:transparent;min-height:37px;padding:.38rem .45rem;white-space:nowrap}
+#share[aria-expanded=true] {background:#e2eae8;border-color:#c1cecb}
+#shareLine {max-width:1240px;margin:0 auto;display:grid;grid-template-columns:auto minmax(100px,1fr) auto auto;align-items:center;gap:.35rem .65rem;border-bottom:1px solid var(--rule);padding:1rem 0}
+#shareLine label {font-weight:600;font-size:.9rem}
+#shareLine p {grid-column:2/-1;font-size:.83rem}
+#linkBox {min-width:0;width:100%;font-size:1rem;min-height:39px;padding:.34rem .5rem;border:1px solid #92aaaa;background:white;border-radius:3px}
+.foot-links {display:flex;align-items:center;justify-content:end;gap:.7rem 1.3rem;flex-wrap:wrap;margin-left:auto}
+.foot-links a {text-decoration:underline;text-underline-offset:4px;text-decoration-color:#7d9294;white-space:nowrap;color:var(--ink);font-size:.9rem;padding-block:.36rem}
+.foot-links a:hover {text-decoration-color:var(--ink)}
+footer {gap:2.2rem}
+footer p {max-width:89ch}
+@media(max-width:1100px) {
+  header {gap:.8rem}
+  .section-switch small {display:none}
+  .section-switch {gap:.85rem}
+  .caption-action {display:block}
+  .caption-action .sep {display:none}
+  .paper-title {font-size:1.09rem}
+  .foot-links {max-width:15rem}
+}
+@media(max-width:875px) {
+  header {grid-template-columns:minmax(0,1fr) auto;gap:.45rem .5rem;padding:.75rem 0 0}
+  .section-switch {grid-row:2;grid-column:1;gap:1.4rem;display:flex;justify-content:start;align-items:stretch}
+  .section-switch button {min-height:43px}
+  .section-switch small {display:inline-block}
+  .section-switch button[aria-pressed=true]::after {bottom:-1px}
+  .lang {grid-column:2;grid-row:1}
+  #share {grid-column:2;grid-row:2;justify-self:end}
+  #shareLine {grid-template-columns:auto 1fr auto}
+  #shareLine label {grid-column:1;grid-row:1}
+  #selectLink {grid-column:2;grid-row:1;justify-self:end}
+  #closeLink {grid-column:3;grid-row:1}
+  #linkBox {grid-column:1/-1;grid-row:2}
+  #shareLine p {grid-column:1/-1;grid-row:3}
+  footer {display:block}
+  .foot-links {margin:1rem 0;justify-content:start;max-width:none}
+}
+@media(max-width:520px) {
+  .section-switch {gap:1rem}
+  .section-switch small {display:none}
+  .section-switch button {font-size:.96rem}
+  .byline {font-size:.75rem}
+  .byline .sep {padding-inline:.07rem}
+  #share {font-size:.85rem;gap:.3rem;padding:.3rem}
+  #share svg {width:14px}
+  .paper-title {font-size:1.05rem}
+  .lang button {padding:.39rem .46rem}
+}
+@media(max-width:365px) {
+  .section-switch {gap:.65rem}
+  .section-switch button {font-size:.9rem}
+  .byline {font-size:.68rem}
+  .paper-title {font-size:.98rem}
+  #share {font-size:.8rem}
+  #shareLine button {padding:.34rem .45rem}
+}
+@media print {#share,.lang,#shareLine,.foot-links {display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="byline">
+    <div class="paper-title" lang="en">Cubic Love Numbers of Kerr–Newman Black Holes</div>
+    <span>Alan Zhang</span> <span class="sep" aria-hidden="true">·</span> <span data-zh="交互图解">Interactive figures</span> <span class="sep" aria-hidden="true">·</span> v0.2.0
+  </div>
+  <nav class="section-switch" aria-label="Experiments" data-label-zh="选择实验">
+    <button id="viewKerr" aria-controls="kView" aria-pressed="true"><small data-zh="图 1–2">Figs. 1–2</small>Kerr</button>
+    <button id="viewCharge" aria-controls="qView" aria-pressed="false"><small data-zh="图 3">Fig. 3</small>Kerr–Newman</button>
+  </nav>
+  <button id="share" hidden aria-controls="shareLine" aria-expanded="false">
+    <svg height="17" width="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M14 10a5 5 0 0 0-7.2-.2l-4 4a5 5 0 0 0 7.1 7.1l2.2-2.2M10 14a5 5 0 0 0 7.2.2l4-4a5 5 0 0 0-7.1-7.1l-2.2 2.2"/></svg>
+    <span data-zh="分享当前实验">Share view</span>
+  </button>
+  <div class="segment lang">
+    <button id="english" lang="en" aria-pressed="true">English</button><button id="chinese" lang="zh-Hans" aria-pressed="false">中文</button>
+  </div>
+</header>
+<div id="shareLine" hidden>
+  <label for="linkBox" data-zh="当前实验链接">Link to this view</label>
+  <input type="text" id="linkBox" readonly spellcheck="false" autocomplete="off" aria-describedby="copyHelp">
+  <button id="selectLink" data-zh="全选">Select all</button>
+  <button id="closeLink" data-zh="关闭">Close</button>
+  <p class="note" id="copyHelp" data-zh="用 Ctrl+C、⌘C 或手机的复制菜单即可复制。链接保留当前参数，打开时不会自动扫描。">Use Ctrl+C, ⌘C or your device’s Copy menu. The link restores the current parameters without starting a scan.</p>
+</div>
+<noscript>Enable JavaScript to draw these figures locally. 请启用 JavaScript 以在本地绘制图形。</noscript>
+<main>
+<section id="kView" aria-labelledby="kTitle">
+  <div class="intro">
+    <div>
+      <h1 id="kTitle" data-zh="自旋如何改变潮汐峰的转向？">Which way does the peak turn?</h1>
+      <p data-zh="沿 X¹ 固定四极场，使它垂直于黑洞自旋轴 X³。改变质量八极场的方位角 ψ，每个角度对应一次独立的定常实验。试着在两种预设自旋下比较 0° 和 360° 的标记峰。">Fix the quadrupole along X¹, perpendicular to the black hole’s spin axis X³. Turn the mass octupole by ψ. Each angle is a separate stationary experiment. Compare the marked peak at 0° and 360° for the two preset spins.</p>
+    </div>
+    <div class="result" role="status">
+      <span class="caption-label" data-zh="输入转一圈，峰移动">Peak shift per scan</span>
+      <strong id="net"></strong>
+      <span class="status" id="wind"></span>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="tool">
+      <label for="chi"><span data-zh="自旋">Spin</span> <span class="math">χ</span> <output id="chiVal"></output></label>
+      <input type="range" id="chi" min="0" max="0.999" step="0.001" value="0.2">
+      <div class="segment">
+        <button id="slow" aria-pressed="true">0.20</button>
+        <button id="critical" aria-pressed="false" data-zh="临界 χ<sub>∗</sub>">Critical χ<sub>∗</sub></button>
+        <button id="fast" aria-pressed="false">0.90</button>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="segment">
+        <button id="weak" aria-pressed="true" data-zh="弱八极场">Weak limit</button>
+        <button id="finite" aria-pressed="false" data-zh="有限比值">Finite ratio</button>
+      </div>
+      <label for="radius"><span class="math"><i>r</i> = M|Z<sub>g</sub>|/ℰ</span> <output id="rVal"></output></label>
+      <input type="range" id="radius" min="0.001" max="6" step="0.001" value="1">
+    </div>
+  </div>
+  <div class="mobile-plate">
+    <div class="k-plate">
+      <figure class="pane">
+        <h3><span data-zh="施加的八极场">Applied octupole</span> <small><i>m</i> = ±1</small></h3>
+        <div class="graph drag wheel" id="inputWheel" role="img" aria-label="Oblique view of the applied octupole. Drag to vary the angle or use the angle slider." data-label-zh="外加八极场的斜视图。可拖动此图或使用角度滑杆。">
+          <svg id="orbit" viewBox="0 0 324 258" aria-hidden="true"></svg>
+          <canvas id="field" width="648" height="516" aria-hidden="true"></canvas>
+          <svg id="axis" viewBox="0 0 324 258" aria-hidden="true"></svg>
+        </div>
+        <figcaption><span class="gold-dot"></span><span data-zh="正">positive</span><span class="grey-dot"></span><span data-zh="负">negative</span><span class="caption-action"><span class="sep"> · </span><span data-zh="拖动或在 ψ 上按 ← →">drag or use ← → on ψ</span></span></figcaption>
+      </figure>
+      <figure class="pane">
+        <h3><span data-zh="复系数轨迹">Coefficient path</span> <small><i>f</i> / <i>r</i></small></h3>
+        <div class="graph" role="img" aria-label="The real and imaginary parts of the scaled resonant response, with equal axis scales." data-label-zh="共振响应的约化复系数，实轴和虚轴等比例。">
+          <svg id="pathPlot" viewBox="0 0 324 258" aria-hidden="true"></svg>
+        </div>
+        <figcaption><span id="coeffValue"></span></figcaption>
+      </figure>
+      <figure class="pane">
+        <h3><span data-zh="共振响应">Resonant response</span> <small><i>m</i> = 3</small></h3>
+        <div class="graph" role="img" aria-label="Three positive peaks viewed down the spin axis. A ring tracks one peak." data-label-zh="沿自旋轴俯视的三个正峰。空心圆标记其中一个峰。">
+          <svg id="peakPlot" viewBox="0 0 324 258" aria-hidden="true"></svg>
+        </div>
+        <figcaption><span id="peakValue"></span></figcaption>
+      </figure>
+    </div>
+    <div class="flow">
+      <button class="primary" id="play">
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" id="playIcon" d="M2 1L13 7L2 13Z"/></svg>
+        <span id="playText">Scan once</span>
+      </button>
+      <div class="slide">
+        <label for="psi">ψ = <output id="psiVal"></output></label>
+        <button id="firstAngle" class="angle-end" aria-label="Start of the scan" data-label-zh="扫描起点">0°</button>
+        <input type="range" id="psi" min="0" max="360" step="1" value="40" aria-label="Octupole orientation in degrees" data-label-zh="八极场方位角，单位为度">
+        <button id="lastAngle" class="angle-end" aria-label="End of the scan" data-label-zh="扫描终点">360°</button>
+      </div>
+      <div class="stepper">
+        <button id="prev" aria-label="Previous orientation, minus 15 degrees" data-label-zh="上一步，减 15 度">−15°</button>
+        <button id="next" aria-label="Next orientation, plus 15 degrees" data-label-zh="下一步，加 15 度">+15°</button>
+      </div>
+      <button id="resetK" data-zh="重置">Reset</button>
+    </div>
+  </div>
+  <div class="read">
+    <p class="note" id="scanNote"></p>
+    <div class="options">
+      <label class="check"><input type="checkbox" id="terms" aria-controls="drivers"><span data-zh="分解复系数">Show terms</span></label>
+      <label class="check"><input type="checkbox" id="amplitude"><span data-zh="保留各角度的相对振幅">Keep relative amplitudes</span></label>
+    </div>
+  </div>
+  <div id="drivers" hidden>
+    <div class="sum">
+      <div style="--term:#007657">
+        <strong>A e<sup>−iψ</sup></strong><span class="math" id="valueA"></span>
+        <small data-zh="0 + 2 + 1 · 与 z 同相位">0 + 2 + 1 · phase of z</small>
+      </div>
+      <div style="--term:#975107">
+        <strong>B e<sup>+iψ</sup></strong><span class="math" id="valueB"></span>
+        <small data-zh="2 + 2 − 1 · 来自 z 的共轭">2 + 2 − 1 · conjugate of z</small>
+      </div>
+      <div style="--term:#734999">
+        <strong>κr² e<sup>−3iψ</sup></strong><span class="math" id="valueC"></span>
+        <small data-zh="1 + 1 + 1 · 八极场三次项">1 + 1 + 1 · cubic octupole</small>
+      </div>
+    </div>
+    <p class="note" id="termNote"></p>
+  </div>
+  <div class="overview">
+    <h3 id="scanHeading"></h3>
+    <div class="legend"><span data-zh="负">negative</span><span class="swatch" id="trackKey"></span><span data-zh="正">positive</span></div>
+  </div>
+  <div class="chart drag" id="track" role="img" aria-label="Angular response at each applied orientation, with a marked peak traced through the scan. Drag horizontally to select an orientation." data-label-zh="不同输入方向下的响应角分布与单峰轨迹。水平拖动选择方位角。">
+    <canvas id="carpet"></canvas>
+    <svg id="carpetOver" aria-hidden="true"></svg>
+  </div>
+  <div class="figfoot"><span id="stripNote"></span><button class="download" id="csv" data-zh="导出扫描数据 ↓">Export scan · CSV ↓</button></div>
+  <div class="chapter">
+    <div>
+      <h2 data-zh="增加八极场的相对强度">As the octupole grows</h2>
+      <p data-zh="在图中拖动，改变自旋 χ 和振幅比 r。穿过任一条零点曲线，绕数会变化 2。">Drag in the diagram to vary spin χ and amplitude ratio <i>r</i>. The winding changes by two across each curve of zeros.</p>
+      <div class="chart drag" id="phase" role="img" aria-label="Winding as a function of Kerr spin and octupole ratio. The labeled curves are radii of the real and imaginary pairs of zeros." data-label-zh="克尔自旋与八极场振幅比决定的绕数。两条曲线给出实轴零点对与虚轴零点对的半径。">
+        <svg id="phasePlot" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="info">
+      <h3 data-zh="找到抵消两个贡献的方向">Where the response vanishes</h3>
+      <p data-zh="八极场的三次项可以抵消混合项。选择下面的精确零点，然后用 ±15° 离开零点，观察峰如何重新出现。">The cubic octupole term can cancel the mixed terms. Select an exact zero, then step by 15° to see the peaks return.</p>
+      <div class="keyline">
+        <p><strong data-zh="实轴零点 · ψ = 0°, 180°">Real pair · ψ = 0°, 180°</strong><span id="realRadius"></span></p>
+        <button id="realZero" data-zh="取实轴零点">Real zero</button>
+      </div>
+      <div class="keyline">
+        <p><strong data-zh="虚轴零点 · ψ = 90°, 270°">Imaginary pair · ψ = 90°, 270°</strong><span id="imagRadius"></span></p>
+        <button id="imagZero" data-zh="取虚轴零点">Imaginary zero</button>
+      </div>
+      <div class="keyline">
+        <p data-zh="超过上方曲线后，峰会转一整圈。">Above the upper curve the peak makes a full turn.</p>
+        <button id="three" data-zh="试试 W = +3">Try W = +3</button>
+      </div>
+      <p class="current" id="phaseNote"></p>
+      <button id="return" class="download" data-zh="查看所选响应 ↑">See selected response ↑</button>
+    </div>
+  </div>
+  <details id="kDetails">
+    <summary data-zh="计算公式、符号与归一化">Equations, signs and normalization</summary>
+    <div class="eqgrid">
+      <div>
+        <h3 data-zh="施加的实场">The real applied field</h3>
+        <p data-zh="取 G = c = 1，M 为黑洞质量，Ma 为角动量。设 R 为到原点的距离，θ 为从 X³ 量起的极角，φ 为从 X¹ 量起的方位角。">Set G = c = 1. The black hole has mass M and angular momentum Ma. Here <i>R</i> is distance from the origin, θ is polar angle from X³ and φ is azimuth from X¹.</p>
+        <p class="eq">U<sub>2</sub> = ℰR²P<sub>2</sub>(X¹/R), &nbsp; ℰ &gt; 0<br>U<sub>3</sub> = 2|Z<sub>g</sub>|R³ sin θ (cos² θ − 1/5) cos(φ − ψ)</p>
+        <p data-zh="金色和灰色分别表示 U₃ 的正负。曲面半径与 |U₃| 成正比，并按最大值缩放。箭头表示固定的四极场轴。黑心仅指示中心位置。">Gold and gray denote the two signs of U₃. The surface radius is proportional to |U₃|, scaled to its maximum. The fixed horizontal arrows mark the quadrupole axis. The dark core locates the center.</p>
+        <p class="eq">χ = a/M, &nbsp; z = MZ<sub>g</sub>/ℰ = <i>r</i> e<sup>−iψ</sup>, &nbsp; 0 ≤ χ &lt; 1</p>
+        <p data-zh="这里 r 是无量纲振幅比。两种潮汐都可以保持微弱，同时令 r 为有限值。自旋滑杆显示至 χ = 0.999，图的右边界表示 χ → 1 的极限。">The dimensionless ratio <i>r</i> can be finite while both tides remain weak. The spin slider stops at χ = 0.999. The diagram’s right edge represents the limit χ → 1.</p>
+      </div>
+      <div>
+        <h3 data-zh="三阶共振系数">The cubic resonance</h3>
+        <p class="eq"><i>f</i> = p Re z + i h Im z + κz³<br>p = 56 − 179χ², &nbsp; h = 28 + 707χ²<br>κ = (896/325)(1 − 3χ²/4)(1 + 248χ²/7)</p>
+        <p class="eq"><i>f</i> / <i>r</i> = p cos ψ − i h sin ψ + κ<i>r</i>²e<sup>−3iψ</sup><br> = A e<sup>−iψ</sup> + B e<sup>+iψ</sup> + κ<i>r</i>²e<sup>−3iψ</sup><br>A = 42 + 264χ², &nbsp; B = 14 − 443χ²</p>
+        <p data-zh="方位数之和 2 + 2 − 1 用到 m = −1 的分量，所以含有 z 的共轭。随着 ψ 增大，它的相位与 0 + 2 + 1 的贡献沿相反方向变化。">The sum 2 + 2 − 1 uses the <i>m</i> = −1 component, bringing in the conjugate of <i>z</i>. Its phase changes in the opposite direction to the 0 + 2 + 1 contribution.</p>
+        <p data-zh="取 r → 0 时只保留混合项。临界值 χ∗ = √(56/179) 使 p = 0。复平面中 f/r 的轨迹缩为线段。">The weak limit <i>r</i> → 0 retains only the mixed terms. At χ<sub>∗</sub> = √(56/179), <i>p</i> vanishes and the path of <i>f/r</i> collapses to a segment.</p>
+        <p class="eq">k<sub>33,res</sub> / (M<sup>10</sup>ℰ³) = (16/51975) 𝒯<sub>3</sub>(χ) <i>f</i><br>𝒯<sub>3</sub> = 3πχ coth[3πχ / √(1 − χ²)]<br> &emsp; × (1 + 8χ²)(1 + 5χ²/4), &nbsp; 𝒯<sub>3</sub>(0) = 1</p>
+        <p class="eq" id="kPhysical"></p>
+      </div>
+      <div class="wide">
+        <h3 data-zh="如何读出绕数">Reading the winding</h3>
+        <p data-zh="从正自旋轴俯视，方位角逆时针增加。相对于虚线圆的径向位移表示 Re[(f/r)e<sup>3iφ</sup>] 的角分布。峰位满足 φ = −arg(f)/3，模 120°。空心圆跟踪其中一个峰。输入方向 ψ 增大时，z 的相位减小，因此 W = −Δarg(f)/(2π)，标记峰的净位移为 120° × W。">Viewed from +X³, azimuth increases counterclockwise. The displacement from the dashed circle shows the angular profile Re[(<i>f/r</i>)e<sup>3iφ</sup>]. Maxima occur at φ = −arg(<i>f</i>)/3 modulo 120°. The ring follows one of them. Increasing ψ decreases arg <i>z</i>, so W = −Δarg(<i>f</i>)/(2π) and the net peak displacement is 120° × W.</p>
+        <p data-zh="默认将每个非零角分布分别归一化。勾选相对振幅，或选中经过零点的扫描时，所有角度共用整圈的最大值归一化。若扫描经过零点，峰无法跨过零点连续标记，绕数无定义。">By default each nonzero profile is normalized separately. With relative amplitudes on, or whenever the scan crosses a zero, profiles use the maximum over the whole scan. A zero interrupts the peak label and makes the winding undefined.</p>
+      </div>
+    </div>
+  </details>
+</section>
+<section id="qView" hidden aria-labelledby="qTitle">
+  <div class="intro">
+    <div>
+      <h1 id="qTitle" data-zh="哪种组合让两项响应同时为零？">Which mixture cancels both responses?</h1>
+      <p data-zh="在带电黑洞上，质量潮汐和电潮汐相互耦合。固定它们的空间方向，只改变两种实八极场的相对强度，考察混合响应。先选“仅质量场”，再选“同时归零”，观察红点的位置。">Charge couples mass and electric tides. Hold the axes fixed and vary the mixture of two real octupoles. The mixed response is linear in the octupoles. Try “Mass only” and then “Cancel both”.</p>
+    </div>
+    <div class="result" role="status">
+      <span class="caption-label" data-zh="临界自旋">Critical spin</span>
+      <strong id="sStar"></strong><span class="status" id="chiStar"></span><span class="status ratio-hero"><span data-zh="零方向">Null</span> <span class="math">Z<sub>e</sub>/Z<sub>g</sub></span> = <span id="heroRatio"></span></span>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="tool">
+      <label for="charge"><span data-zh="电荷">Charge</span> <span class="math">q</span> <output id="qVal"></output></label>
+      <input id="charge" type="range" min="-0.99" max="0.99" step="0.01" value="0.2">
+      <div class="segment">
+        <button id="sample" data-zh="图 3 示例">Fig. 3 example</button><button id="neutral" data-zh="中性例子">Neutral</button>
+      </div>
+    </div>
+    <div class="tool">
+      <label for="rho"><span data-zh="四极场比值">Quadrupole ratio</span> <span class="math">ρ<sub>2</sub></span> <output id="rhoVal"></output></label>
+      <input id="rho" type="range" min="-1" max="1" step="0.01" value="0.5">
+      <button id="reverse" data-zh="同时反转符号">Flip both signs</button>
+    </div>
+  </div>
+  <div class="q-plate">
+    <figure class="pane">
+      <h3 data-zh="施加的振幅">Applied amplitudes</h3>
+      <div class="graph drag wheel" id="mixWheel" role="img" aria-label="Circle of real applied mass and electric amplitudes. Drag to change the mixture." data-label-zh="外加质量、电八极场实振幅构成的单位圆。拖动改变比值。">
+        <svg id="mixInput" viewBox="0 0 264 240" aria-hidden="true"></svg>
+      </div>
+      <figcaption data-zh="拖动圆点选择组合">Drag the dot to choose a mixture</figcaption>
+    </figure>
+    <figure class="pane">
+      <h3 id="aSpin"></h3>
+      <div class="graph" role="img" aria-label="Resonant moments at lower spin" data-label-zh="低自旋下的共振矩">
+        <svg id="ellipseA" viewBox="0 0 264 240" aria-hidden="true"></svg>
+      </div>
+      <figcaption id="aCaption"></figcaption>
+    </figure>
+    <figure class="pane">
+      <h3 id="bSpin" class="selected"></h3>
+      <div class="graph" role="img" aria-label="Resonant moments at the selected spin" data-label-zh="所选自旋下的共振矩">
+        <svg id="ellipseB" viewBox="0 0 264 240" aria-hidden="true"></svg>
+      </div>
+      <figcaption id="bCaption"></figcaption>
+    </figure>
+    <figure class="pane">
+      <h3 id="cSpin"></h3>
+      <div class="graph" role="img" aria-label="Resonant moments at higher spin" data-label-zh="高自旋下的共振矩">
+        <svg id="ellipseC" viewBox="0 0 264 240" aria-hidden="true"></svg>
+      </div>
+      <figcaption id="cCaption"></figcaption>
+    </figure>
+  </div>
+  <div class="stack">
+    <div class="tool">
+      <label for="s"><span data-zh="所选自旋分数">Selected spin</span> <span class="math">s</span> <output id="sVal"></output></label>
+      <input type="range" id="s" min="0" max="0.999" step=".001" value=".581">
+      <button id="setStar" data-zh="锁定 s<sub>∗</sub>">Lock to s<sub>∗</sub></button>
+    </div>
+    <div class="tool">
+      <label for="angle"><span data-zh="组合角">Mixture angle</span> <span class="math">α</span> <output id="angleVal"></output></label>
+      <input type="range" id="angle" min="-180" max="180" step="1" value="22">
+      <button id="setNull" data-zh="锁定零方向">Lock to null</button>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="segment">
+      <button id="pureG" data-zh="仅质量场">Mass only</button>
+      <button id="pureE" data-zh="仅电场">Electric only</button>
+      <button id="both" data-zh="同时归零">Cancel both</button>
+    </div>
+    <p id="qResponse" class="note"></p>
+  </div>
+  <div class="read">
+    <p class="note" data-zh="红色直径表示在 s∗ 处同时消去两项共振响应的输入。圆点表示当前输入及其像。横轴为质量分量，纵轴为电分量。每个椭圆的长半轴分别归一为 1。">The red diameter is the input lost at s<sub>∗</sub>. The dot follows the selected input and its image. Horizontal axes show mass, vertical axes electric amplitude. Each ellipse has its own unit major semiaxis.</p>
+    <button id="resetQ" data-zh="重置">Reset</button>
+  </div>
+  <div class="chapter">
+    <div>
+      <h2 data-zh="电荷如何移动临界点">How charge moves the threshold</h2>
+      <p data-zh="拖动标记选择电荷 q 和四极场电势比 ρ₂。短红线的方向给出临界点处被消去的实八极场组合，读法与上方输入圆相同。">Drag the marker to set charge <i>q</i> and quadrupole ratio ρ<sub>2</sub>. Each red segment shows the lost real mixture at that point, using the same axes as the applied circle.</p>
+      <div class="overview">
+        <span class="caption-label" data-zh="临界自旋分数 s∗">Critical spin fraction s<sub>∗</sub></span>
+        <span class="legend"><span id="cLow"></span><span id="cbar"></span><span id="cHigh"></span></span>
+      </div>
+      <div class="chart drag" id="threshold" role="img" aria-label="Critical spin fraction across charge and quadrupole ratios. Drag to select parameters." data-label-zh="不同电荷与四极场比值下的临界自旋分数。拖动选取参数。">
+        <canvas id="heat"></canvas>
+        <svg id="heatOver" aria-hidden="true"></svg>
+      </div>
+      <p class="note last" data-zh="图中 |q| ≤ 0.99。q = ±1 的极端情形未包括在内。">The diagram covers |<i>q</i>| ≤ 0.99 and excludes extremal charge.</p>
+    </div>
+    <div class="info">
+      <h3 data-zh="临界点的实零方向">Real null direction at threshold</h3>
+      <p data-zh="当实输入方向落在这条直径上时，临界自旋下的质量和电共振矩均为零。给同一组合整体乘以 i，两项就不再同时为零。">At the critical spin both resonant moments vanish along this diameter. Multiplying the same incident combination by <i>i</i> restores a nonzero response.</p>
+      <dl class="ratio-table">
+        <div><dt><span data-zh="单位振幅">Unit pair</span> (Z<sub>g</sub>, Z<sub>e</sub>)</dt><dd id="nullVec"></dd></div>
+        <div><dt><span data-zh="振幅比">Ratio</span> Z<sub>e</sub> / Z<sub>g</sub></dt><dd id="nullRatio"></dd></div>
+        <div><dt data-zh="所选 χ = a/M">Selected χ = a/M</dt><dd id="currentChi"></dd></div>
+        <div><dt data-zh="实块秩 / 总实秩">Real block rank / total real rank</dt><dd id="rank"></dd></div>
+        <div><dt data-zh="短半轴 / 长半轴">Minor / major semiaxis</dt><dd id="axisRatio"></dd></div>
+      </dl>
+      <p class="note last" data-zh="选择“仅质量场”或“仅电场”，可检验单一输入是否也能令两项同时归零。图中只取含两个四极场和一个八极场的三阶项。">Choose “Mass only” or “Electric only” to test a single component. This view retains the cubic terms containing two quadrupoles and one octupole.</p>
+    </div>
+  </div>
+  <details id="qDetails">
+    <summary data-zh="从入射振幅到共振矩">From applied amplitudes to resonant moments</summary>
+    <div class="eqgrid">
+      <div>
+        <h3 data-zh="两个独立通道">Two independent channels</h3>
+        <p data-zh="取 G = c = 1。黑洞的质量、电荷和角动量分别为 M、Q 和 Ma。">Set G = c = 1. The black hole has mass M, charge Q and angular momentum Ma.</p>
+        <p class="eq">q = Q/M, &nbsp; b = √(M² − Q²), &nbsp; s = a/b<br>χ = s√(1 − q²), &nbsp; ρ<sub>2</sub> = V<sub>2</sub>/U<sub>2</sub><br>(Z<sub>g</sub>, Z<sub>e</sub>) = (cos α, sin α)</p>
+        <p data-zh="质量势 U 与电势 V 的四极项形状相同，|ρ₂| ≤ 1。组合角 α 改变实八极场的质量与电振幅。在这项实验中，空间方位保持固定。">The mass and electric potentials U and V have proportional quadrupoles, |ρ₂| ≤ 1. The angle α varies their real octupole amplitudes while the spatial orientation stays fixed.</p>
+        <p class="eq">w = (ρ<sub>2</sub> − q) / (1 − qρ<sub>2</sub>), &nbsp; σ = s²<br> B = [(1, q), (q, 1)] / √(1 − q²)</p>
+      </div>
+      <div>
+        <h3 data-zh="实输入的映射">Map on real inputs</h3>
+        <p class="eq">A = B diag(1, −2/5) R(q, w, σ) B<sup>−1</sup></p>
+        <p data-zh="图中使用物理的质量与电共振矩，保留传播因子的相对符号和大小 h₃₁ / h₃₂ = −2/5。省略公共正因子后，每个椭圆再除以 A 的最大奇异值。">The physical mass and electric moments retain the propagation ratio h₃₁ / h₃₂ = −2/5. A common positive factor is omitted. Each ellipse is then divided by the largest singular value of A.</p>
+        <p data-zh="对每个 |q| &lt; 1 和 |ρ₂| ≤ 1，det R 在 0 &lt; σ &lt; 1 恰有一个零点。其零方向在物理基底中正比于 B(R₂₂, −R₂₁)ᵀ。虚部的映射始终可逆，总实秩从 4 降为 3。">For |<i>q</i>| &lt; 1 and |ρ₂| ≤ 1, det R has exactly one zero in 0 &lt; σ &lt; 1. The lost physical input is proportional to B(R₂₂, −R₂₁)ᵀ. The imaginary block stays invertible, so the full real rank falls from four to three.</p>
+      </div>
+      <div class="wide">
+        <h3 data-zh="实矩阵的各项">Entries of the real matrix</h3>
+        <p class="eq">R<sub>11</sub> = 2[3136 + 648w² + (2090qw + 119w² − 10024)σ]<br>
+        R<sub>12</sub> = 2[440w + (5021w − 2090q)σ]<br>
+        R<sub>21</sub> = 5[440w + (2442q − 9411w)σ]<br>
+        R<sub>22</sub> = 5[912 + 364w² + (7192 + 1691w² − 924qw)σ]</p>
+      </div>
+    </div>
+  </details>
+</section>
+</main>
+<footer>
+  <p data-zh="图中仅展示指定定常潮汐在单位幂径向归一化下的三阶共振贡献。完整的保守耦合还需指定匹配方案。推算双星波形还需加入轨道运动和辐射。">These figures isolate the cubic resonant contribution for the specified stationary tides in the unit-power radial convention. A total conservative coupling requires a matching prescription. A binary waveform also requires orbital dynamics and radiation.</p>
+  <div class="foot-links">
+    <a href="https://doi.org/10.5281/zenodo.25248655" target="_blank" rel="noopener noreferrer" data-zh="论文与补充材料 ↗">Paper and supplement ↗</a>
+    <a href="https://github.com/Ailun-Zhang/kerr-newman-love-numbers" target="_blank" rel="noopener noreferrer" data-zh="GitHub 源代码 ↗">Source on GitHub ↗</a>
+    <a id="saveOffline" href="index.html" download="kerr-newman-love-numbers.html" hidden data-zh="下载离线版 HTML ↓">Download offline HTML ↓</a>
+  </div>
+</footer>
+<script>
+"use strict";
+(() => {
+const $=id=>document.getElementById(id);
+const {sin,cos,atan2,hypot,abs,sqrt,PI}=Math, D=PI/180, turn=2*PI, star=sqrt(56/179);
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+const unit=(x,tol=1e-12)=>abs(x)<tol?0:x;
+const fmt=(x,n=3)=>(abs(x)<.5*10**(-n)?0:x).toFixed(n).replace("-","−");
+const sig=(x,n=4)=>x===0?"0":(abs(x)<1e-3||abs(x)>=1e4?x.toExponential(n-1):Number(x.toPrecision(n)).toString()).replace(/-/g,"−");
+const signed=(x,n=1)=>(x>.5*10**(-n)?"+":"")+fmt(x,n);
+const complex=(a,b)=>sig(a,5)+(b<0?" − ":" + ")+sig(abs(b),5)+" i";
+const rad=(x,y,r,t)=>[x+r*cos(t),y-r*sin(t)];
+const quant=x=>Math.round(x*100)/100;
+const pt=p=>quant(p[0])+","+quant(p[1]);
+const line=(p,q,col="#c3cdcc",width=1,dash="")=>'<line x1="'+quant(p[0])+'" y1="'+quant(p[1])+'" x2="'+quant(q[0])+'" y2="'+quant(q[1])+'" stroke="'+col+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="'+dash+'"':"")+'/>';
+const circle=(p,r,fill="none",stroke="none",width=1,dash="")=>'<circle cx="'+quant(p[0])+'" cy="'+quant(p[1])+'" r="'+quant(r)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="'+dash+'"':"")+'/>';
+const label=(p,content,cls="",anchor="middle",extra="")=>'<text x="'+quant(p[0])+'" y="'+quant(p[1])+'" text-anchor="'+anchor+'" class="'+cls+'" '+extra+'>'+content+'</text>';
+const path=(points,col,width=1,fill="none",close=false,attrs="")=>'<path d="M'+points.map(pt).join("L")+(close?"Z":"")+'" stroke="'+col+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+width+'" fill="'+fill+'" '+attrs+'/>';
+const arr=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
+const head=(p,q,col,size=7)=>{const a=atan2(p[1]-q[1],q[0]-p[0]);return path([rad(...q,-size,a+.46),q,rad(...q,-size,a-.46)],col,1,col,true)};
+const arrow=(p,q,col,size=7,w=1.5)=>line(p,q,col,w)+head(p,q,col,size);
+const ink="#152930",gold="#a56d07",red="#ae381f",blue="#006ba4",orange="#b64b1c",gray="#596d76",paper="#faf9f5",grid="#b9c6c7";
+const text=(id,v)=>{$(id).textContent=v};
+const press=(id,on)=>$(id).setAttribute("aria-pressed",String(on));
+const query=new URLSearchParams(location.search);
+let zh=(query.get("lang")==="zh"||/^#zh(?:$|[-&])/.test(location.hash)), charged=(query.get("view")==="charge"||location.hash.includes("charge"));
+const tr=(en,cn)=>zh?cn:en;
+const words=Array.from(document.querySelectorAll("[data-zh]"),e=>[e,e.innerHTML,e.dataset.zh]);
+const labels=Array.from(document.querySelectorAll("[data-label-zh]"),e=>[e,e.getAttribute("aria-label"),e.dataset.labelZh]);
+function translate(){
+  document.documentElement.lang=zh?"zh-Hans":"en";
+  document.title=tr("Cubic Love Numbers of Kerr–Newman Black Holes · Interactive figures","克尔–纽曼黑洞的三阶 Love 数 · 交互图解");
+  for(const [el,en,cn] of words)el.innerHTML=tr(en,cn);
+  for(const [el,en,cn] of labels)el.setAttribute("aria-label",tr(en,cn));
+  press("english",!zh);press("chinese",zh);
+}
+
+/* The null test uses p+u and h-u. At a finite ratio the critical-spin
+   degeneracy at r=0 has to be distinguished from a nonzero real pair. */
+function kerr(chi,r){
+  const y=chi*chi, p=chi===star?0:56-179*y, h=28+707*y, k=896/325*(1-3*y/4)*(1+248*y/7);
+  const real=p<0?sqrt(-p/k):null, imag=sqrt(h/k);
+  let u=k*r*r;
+  const az=r===0?p===0:real!==null&&abs(r-real)<=8*Number.EPSILON*real;
+  const iz=abs(r-imag)<=8*Number.EPSILON*imag;
+  if(az)u=-p;
+  if(iz)u=h;
+  const W=az||iz?null:(p+u<0?-1:(u>h?3:1));
+  const T=chi?3*PI*chi/Math.tanh(3*PI*chi/sqrt(1-y))*(1+8*y)*(1+5*y/4):1;
+  const g=(p+h)/2,c=(p-h)/2,v=c+u,b=c-u;
+  // |f/r|² = (g + v t)² + b²(1-t²), t=cos(2ψ). Test its vertex and endpoints.
+  const t=c*u<0?clamp(-g*v/(4*c*u),-1,1):1;
+  const max=Math.max(abs(p+u),abs(h-u),hypot(g+v*t,b*sqrt(Math.max(0,1-t*t))));
+  return {chi,r,p,h,k,u,W,real,imag,T,g,c,v,b,max,az,iz};
+}
+function at(K,deg){
+  const psi=deg*D, cp=unit(cos(psi),1e-14),sp=unit(sin(psi),1e-14);
+  const x=cp*(K.p+K.u*(4*cp*cp-3)), y=-sp*(K.h+K.u*(3-4*sp*sp));
+  const mag=hypot(x,y), W=K.W;
+  if(!mag)return {x:0,y:0,mag:0,peak:null,shift:null};
+  if(W===null)return {x,y,mag,peak:((-atan2(y,x)/D/3)%120+120)%120,shift:null};
+  // Remove the known winding before taking the principal argument.
+  // Residual phase has no branch jump, including arbitrarily close to a null.
+  const d=(1-W)/2,sg=W<0?-1:1;
+  const ax=sg*(x*cp-y*sp),ay=sg*(x*sp+y*cp);
+  const cd=d===0?1:cp*cp-sp*sp,sd=d*2*sp*cp;
+  const residual=atan2(ay*cd-ax*sd,ax*cd+ay*sd);
+  const shift=(deg===0||deg===360)?W*deg/3:(W*psi-residual)/(3*D);
+  return {x,y,mag,peak:(W<0?60:0)+shift,shift};
+}
+function R(q,w,x){
+  return [2*(3136+648*w*w+(2090*q*w+119*w*w-10024)*x),
+          2*(440*w+(5021*w-2090*q)*x),
+          5*(440*w+(2442*q-9411*w)*x),
+          5*(912+364*w*w+(7192+1691*w*w-924*q*w)*x)];
+}
+const det=([a,b,c,d])=>a*d-b*c;
+const act=([a,b,c,d],[x,y])=>[a*x+b*y,c*x+d*y];
+const mul=([a,b,c,d],[e,f,g,h])=>[a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h];
+function threshold(q,rho){
+  const w=(rho-q)/(1-q*rho);
+  const d0=det(R(q,w,0)),half=det(R(q,w,.5)),d1=det(R(q,w,1));
+  const a=2*(d0+d1-2*half), b=d1-d0-a;
+  // Unique root in (0,1). Rationalization is safe for either sign of a.
+  return sqrt(2*d0/(-b+sqrt(b*b-4*a*d0)));
+}
+function node(q,rho){
+  const s=threshold(q,rho),w=(rho-q)/(1-q*rho);
+  const [,,c,d]=R(q,w,s*s);
+  const G=d-q*c,E=q*d-c,n=hypot(G,E)*((G<0||(G===0&&E<0))?-1:1);
+  return {s,chi:s*sqrt(1-q*q),g:G/n,e:E/n,angle:atan2(E/n,G/n)/D};
+}
+function matrix(q,rho,s){
+  const w=(rho-q)/(1-q*rho),m=R(q,w,s*s);
+  // Keep the physical boost and relative sign of the propagation factors.
+  const a=mul(mul([1,-.4*q,q,-.4],m),[1,-q,-q,1]).map(x=>x/(1-q*q));
+  const [u,v,z,t]=a;
+  const max=(hypot(u+t,v-z)+hypot(u-t,v+z))/2;
+  const normalized=a.map(x=>x/max);
+  return {a,max,normalized,ratio:abs(det(normalized))};
+}
+const defaultsK=()=>({chi:.20,psi:40,r:1.2,weak:true,amp:false,terms:false});
+const defaultsQ=()=>({q:.2,rho:.5,s:.581,angle:22,lockSpin:true,lockMix:true});
+let k=defaultsK(),qv=defaultsQ(),K,now,scanFrame=0,lastField=null,paused=false;
+const coord=(el,e,W,H)=>{const b=$(el).getBoundingClientRect();return [(e.clientX-b.left)*(W||b.width)/b.width,(e.clientY-b.top)*(H||b.height)/b.height]};
+function drag(id,fn){
+  const el=$(id);let active=null;
+  el.addEventListener("pointerdown",e=>{
+    if(e.button!==0||active!==null)return;
+    active=e.pointerId;el.setPointerCapture(active);fn(e);
+  });
+  el.addEventListener("pointermove",e=>{if(active===e.pointerId)fn(e)});
+  el.addEventListener("lostpointercapture",()=>{active=null});
+  el.addEventListener("pointercancel",()=>{active=null});
+}
+function chartSize(id){
+  const b=$(id).getBoundingClientRect(),W=Math.max(1,Math.round(b.width)), H=Math.max(1,Math.round(b.height));
+  return {W,H};
+}
+function setupCanvas(id,W,H){
+  const can=$(id),dpr=clamp(window.devicePixelRatio||1,1,2);
+  const ctx=can.getContext("2d");
+  can.width=Math.round(W*dpr);can.height=Math.round(H*dpr);
+  ctx.setTransform(can.width/W,0,0,can.height/H,0,0);
+  return ctx;
+}
+function setSvg(id,W,H,body){
+  const el=$(id);el.setAttribute("viewBox","0 0 "+W+" "+H);el.innerHTML=body;
+}
+
+/* The input is a rotating 3-D radial plot of the real (3,±1) harmonic.
+   Sample each sign sector separately, use analytic normals, and depth-test
+   shaded triangles in the canvas. Rotation here preserves the actual shape. */
+const tilt=33*D,cam=12*D,st=sin(tilt),ct=cos(tilt),cx=162,cy=135;
+const onPlate=(r,a)=>[cx+r*cos(a-cam),cy-r*st*sin(a-cam)];
+const inputMesh=(()=>{
+  const pos=[],normal=[],faces=[],cuts=[0,Math.acos(1/sqrt(5)),PI-Math.acos(1/sqrt(5)),PI];
+  const scale=(8/3)*sqrt(4/15);
+  for(let sector=0;sector<3;sector++)for(let side=0;side<2;side++){
+    const sign=(sector===1?-1:1)*(side?-1:1),base=pos.length/3,nt=22,np=54;
+    for(let i=0;i<=nt;i++){
+      const t=cuts[sector]+(cuts[sector+1]-cuts[sector])*i/nt;
+      for(let j=0;j<=np;j++){
+        const ph=PI*(side+j/np-.5);
+        const x=sin(t)*cos(ph),y=sin(t)*sin(ph),z=cos(t);
+        const h=abs((5*z*z-1)*x)/scale;
+        pos.push(x*h,y*h,z*h);
+        const f=x*(20*z*z-2),u=f*x-(5*z*z-1),v=f*y,w=f*z-10*x*z;
+        const n=sign/(hypot(u,v,w)||1);
+        normal.push(u*n,v*n,w*n);
+        if(i<nt&&j<np){
+          const ix=base+i*(np+1)+j;
+          faces.push(ix,ix+np+1,ix+1,sign,ix+np+1,ix+np+2,ix+1,sign);
+        }
+      }
+    }
+  }
+  return {pos:new Float32Array(pos),normal:new Float32Array(normal),faces:new Int32Array(faces)};
+})();
+const fieldCanvas=$("field"),fieldCtx=fieldCanvas.getContext("2d");
+const image=fieldCtx.createImageData(fieldCanvas.width,fieldCanvas.height);
+const depth=new Float32Array(fieldCanvas.width*fieldCanvas.height);
+const screen=new Float32Array(inputMesh.pos.length/3*4);
+function drawField(deg){
+  if(lastField===deg)return;
+  lastField=deg;
+  const psi=deg*D,cs=cos(psi-cam),sn=sin(psi-cam);
+  const {pos,normal,faces}=inputMesh;
+  for(let i=0,j=0;i<pos.length;i+=3,j+=4){
+    const x=pos[i],y=pos[i+1],z=pos[i+2],l=x*sn+y*cs;
+    screen[j]=2*(cx+98*(x*cs-y*sn));screen[j+1]=2*(cy-98*(l*st+z*ct));screen[j+2]=-l*ct+z*st;
+    const u=normal[i],v=normal[i+1],w=normal[i+2],a=u*cs-v*sn,b=(u*sn+v*cs)*st+w*ct,c=-(u*sn+v*cs)*ct+w*st;
+    const dot=clamp(-.41*a+.58*b+.705*c,0,1);
+    const spec=Math.max(0,-.24*a+.34*b+.91*c);
+    screen[j+3]=clamp(.14+.64*dot+.12*Math.max(c,0)+.34*spec**15,0,1);
+  }
+  const W=image.width,H=image.height,out=image.data;
+  depth.fill(-2);out.fill(0);
+  for(let i=0;i<faces.length;i+=4){
+    const ia=4*faces[i],ib=4*faces[i+1],ic=4*faces[i+2],positive=faces[i+3]>0;
+    const x0=screen[ia],x1=screen[ib],x2=screen[ic],y0=screen[ia+1],y1=screen[ib+1],y2=screen[ic+1];
+    const ax=x1-x0,ay=y1-y0,bx=x2-x0,by=y2-y0,ar=ax*by-bx*ay;
+    if(abs(ar)<.001)continue;
+    const left=Math.max(0,Math.ceil(Math.min(x0,x1,x2))),right=Math.min(W-1,Math.floor(Math.max(x0,x1,x2)));
+    const top=Math.max(0,Math.ceil(Math.min(y0,y1,y2))),bottom=Math.min(H-1,Math.floor(Math.max(y0,y1,y2)));
+    for(let y=top;y<=bottom;y++){
+      const dy=y-y0;
+      for(let x=left;x<=right;x++){
+        const dx=x-x0,A=(dx*by-dy*bx)/ar,B=(ax*dy-ay*dx)/ar,C=1-A-B;
+        if(A<-.0001||B<-.0001||C<-.0001)continue;
+        const z=C*screen[ia+2]+A*screen[ib+2]+B*screen[ic+2],ix=y*W+x;
+        if(z<=depth[ix])continue;
+        depth[ix]=z;
+        const value=clamp(C*screen[ia+3]+A*screen[ib+3]+B*screen[ic+3],0,1);
+        const j=4*ix,shine=Math.max(0,value-.75)*4;
+        out[j]=positive?111+158*value:32+124*value+52*shine;
+        out[j+1]=positive?61+147*value+18*shine:48+124*value+43*shine;
+        out[j+2]=positive?11+6*value+123*shine:59+121*value+43*shine;
+        out[j+3]=255;
+      }
+    }
+  }
+  fieldCtx.putImageData(image,0,0);
+  let plate=path(arr(128,t=>onPlate(111,t*turn)),grid,1.1,"#eaf0ed",true);
+  for(let i=0;i<36;i++)plate+=line(onPlate(i%9?106:101,i*10*D),onPlate(111,i*10*D),i%9?grid:gray,1);
+  plate+=line([cx,cy+107],[cx,cy-106],grid,1,"4 4");
+  plate+=line(onPlate(-103,0),onPlate(103,0),ink,1.3,"5 4");
+  plate+=line(onPlate(-105,PI/2),onPlate(105,PI/2),"#bdc9c9",1,"3 4");
+  for(const n of [-1,1])plate+=arrow(onPlate(91*n,0),onPlate(143*n,0),ink,9,2.3);
+  plate+=label([308,cy+32],"X¹","symbol");
+  
+  if(deg>0)plate+=path(arr(Math.max(4,Math.ceil(deg/4)),t=>onPlate(111,t*psi)),gold,2.7);
+  const handle=onPlate(111,psi);
+  plate+=line([cx,cy],handle,gold,1.85);
+  $("orbit").innerHTML=plate;
+  const anchor=onPlate(135,psi);
+  let top=arrow([cx,cy],[cx,19],ink,8.5,1.8)+label([cx+9,22],"X³","symbol","start");
+  top+=circle([cx,cy],16,ink,paper,1.4);
+  top+=circle(handle,6.4,"#d89709",paper,2.2)+circle(handle,7,"none",gold,.85);
+  if(abs(anchor[0]-cx)>35&&abs(anchor[1]-cy)>26&&hypot(anchor[0]-308,anchor[1]-cy-32)>25){
+    top+=label(anchor,"ψ","symbol","middle",'style="fill:'+gold+';paint-order:stroke;stroke:'+paper+';stroke-width:3px"');
+  }
+  $("axis").innerHTML=top;
+}
+drag("inputWheel",e=>{
+  const [x,y]=coord("inputWheel",e,324,258);
+  if(hypot(x-cx,y-cy)<12)return;
+  const angle=((atan2((cy-y)/st,x-cx)+cam)/D+360)%360;
+  setPsi(Math.round(angle));
+});
+
+let pathData=null;
+const tint=K=>K.W===null?gray:K.W===-1?orange:blue;
+function buildPath(){
+  const c=[162,128],bound=k.terms?Math.max(K.max,K.g+abs(K.c)):K.max,scale=101/bound,col=tint(K);
+  const point=deg=>{const p=at(K,deg);return [c[0]+scale*p.x,c[1]-scale*p.y]};
+  let h="";
+  for(let i of [-1,-.5,.5,1]){
+    const x=c[0]+101*i,y=c[1]-101*i;
+    h+=line([x,27],[x,229],"#dfe5e3",.9,"2 3")+line([61,y],[263,y],"#dfe5e3",.9,"2 3");
+  }
+  h+=arrow([43,c[1]],[283,c[1]],"#9eaeaf",6,1.2)+arrow([c[0],239],[c[0],12],"#9eaeaf",6,1.2);
+  h+=label([288,134],"Re","key","start")+label([171,16],"Im","key","start");
+  h+=label([54,32],sig(bound,3),"num","end")+label([54,233],"−"+sig(bound,3),"num","end");
+  h+=path(arr(480,t=>point(t*360)),col,2.8);
+  for(const v of [34,214]){
+    const p=point(v-.7),q=point(v+.7);
+    if(hypot(q[0]-p[0],q[1]-p[1])>.02)h+=head(p,q,col,10);
+  }
+  const start=point(0);
+  if(K.W!==null)h+=circle(start,4.2,paper,col,1.9);
+  h+=circle(c,2.8,ink,paper,.65);
+  pathData={h,point,c,scale};
+}
+function drawPath(){
+  const {h,point,c,scale}=pathData,tip=point(k.psi);
+  let overlay="";
+  if(k.terms){
+    const psi=k.psi*D,x=unit(cos(psi)),y=unit(sin(psi));
+    const terms=[[K.g*x,-K.g*y],[K.c*x,K.c*y],[K.u*unit(cos(3*psi)),-K.u*unit(sin(3*psi))]];
+    const colors=["#007657","#975107","#734999"];
+    let a=c;
+    for(let i=0;i<3;i++){
+      const [u,v]=terms[i],b=[a[0]+scale*u,a[1]-scale*v],len=hypot(u,v)*scale;
+      text("value"+"ABC"[i],complex(u,v));
+      if(len>.25){
+        // Keep antiparallel arrows visible by offsetting their strokes
+        // slightly at cardinal angles. Endpoints retain the exact sum.
+        const offset=(x===0||y===0)?2.25:0;
+        const dx=scale*v*offset/len,dy=scale*u*offset/len;
+        const p=[a[0]+dx,a[1]+dy],q=[b[0]+dx,b[1]+dy];
+        if(offset)overlay+=line(a,p,colors[i],1)+line(b,q,colors[i],1);
+        overlay+=arrow(p,q,colors[i],Math.min(8,.48*len),2.25);
+      }
+      a=b;
+    }
+  }
+  $("pathPlot").innerHTML=h+(k.terms?overlay:line(c,tip,ink,1.55))+circle(tip,6,ink,paper,2);
+  text("coeffValue","f / r = "+complex(now.x,now.y));
+}
+function proportional(){return k.amp||K.W===null}
+function drawPeak(){
+  const c=[162,129],base=70,per=proportional()?now.mag/K.max:1;
+  const col=tint(K),r=base*per;
+  let h="";
+  for(let i=0;i<36;i++){
+    const a=i*10*D;
+    h+=line(rad(...c,i%9===0?110:115,a),rad(...c,119,a),i%9===0?gray:"#c6d0cf",i%9===0?1.25:1);
+  }
+  h+=label([292,134],"X¹","symbol","start")+label([154,14],"X²","symbol","end");
+  if(now.mag>0)h+=circle(c,r,"none","#82989b",1.1,"4 4");
+  if(now.mag>0){
+    const a=now.peak*D;
+    const shape=arr(210,t=>{
+      const phi=turn*t;
+      return rad(...c,r*(1+.42*cos(3*(phi-a))),phi);
+    });
+    h+=path(shape,col,2.4,col+"26",true);
+    if(now.shift!==null){
+      const phase0=K.W<0?PI/3:0;
+      h+=line(c,rad(...c,base*1.42,phase0),"#718589",1.25,"3 3");
+      const p=rad(...c,r*1.42,a);
+      h+=line(c,p,ink,1.75);
+      if(abs(now.shift)>7){
+        const end=a-Math.sign(now.shift)*.034;
+        h+=path(arr(Math.max(10,Math.ceil(abs(now.shift)/2)),t=>rad(...c,106,phase0+(end-phase0)*t)),col,1.85);
+        h+=head(rad(...c,106,end-Math.sign(now.shift)*.045),rad(...c,106,end),col,7.8);
+      }
+      h+=circle(c,9.5,ink,paper,1.2)+circle(p,5.7,paper,ink,2.55);
+      text("peakValue",tr("Peak shift  ","峰位移  ")+signed(now.shift,1)+"°");
+    } else {
+      h+=circle(c,5,ink,paper,1);
+      text("peakValue",tr("φ = ","φ = ")+fmt(now.peak,1)+"° "+tr("mod 120°","（模 120°）"));
+    }
+  }else{
+    h+=circle(c,7,paper,ink,1.6);
+    h+=label([162,161],tr("zero","零点"),"key");
+    text("peakValue",tr("Zero response · no peak","响应为零 · 无峰"));
+  }
+  $("peakPlot").innerHTML=h;
+}
+let trackPlot=null;
+function drawCarpet(){
+  const {W,H}=chartSize("track"),L=W<580?43:58,R=W-12,T=19,B=H-38;
+  const min=-90,max=390, x=psi=>L+(R-L)*psi/360, y=phi=>T+(B-T)*(max-phi)/(max-min);
+  const ctx=setupCanvas("carpet",W,H);
+  const off=document.createElement("canvas");
+  off.width=Math.min(2200,Math.max(720,Math.round((R-L)*1.5)));
+  off.height=320;
+  const c=off.getContext("2d"),image=c.createImageData(off.width,off.height),pixels=image.data;
+  const neutral=[249,248,243],pos=K.W<0?[182,75,28]:K.W===null?[67,103,110]:[0,107,164],neg=K.W<0?[24,115,156]:[174,97,40];
+  $("trackKey").style.background="linear-gradient(to right,rgb("+neg+"),rgb("+neutral+"),rgb("+pos+"))";
+  const xc=[],yc=[];
+  for(let i=0;i<off.width;i++){
+    const p=at(K,360*i/(off.width-1)),n=proportional()?K.max:(p.mag||1);
+    xc[i]=p.x/n;yc[i]=p.y/n;
+  }
+  for(let j=0;j<off.height;j++){
+    const phi=(max-(max-min)*j/(off.height-1))*D,c3=cos(3*phi),s3=sin(3*phi);
+    for(let i=0;i<off.width;i++){
+      const f=xc[i]*c3-yc[i]*s3,cp=f<0?neg:pos,ix=4*(i+j*off.width),a=abs(f)*.91;
+      for(let n=0;n<3;n++)pixels[ix+n]=neutral[n]+(cp[n]-neutral[n])*a;
+      pixels[ix+3]=255;
+    }
+  }
+  c.putImageData(image,0,0);ctx.drawImage(off,L,T,R-L,B-T);
+  let h="";
+  const tick=width=>width<430?90:width<740?60:45;
+  for(let i=0;i<=360;i+=tick(W)){
+    h+=line([x(i),T],[x(i),B],"#ffffff60",1);
+    h+=label([x(i),B+17],i+"°","num",i===360?"end":i===0?"start":"middle");
+  }
+  for(let i=-90;i<=360;i+=90){
+    h+=line([L,y(i)],[R,y(i)],"#ffffff67",1);
+    h+=label([L-6,y(i)+4],fmt(i,0)+"°","num","end");
+  }
+  h+=label([L,T-8],tr("Azimuth φ","方位角 φ"),"","start");
+  h+=label([(L+R)/2,H-2],tr("Applied orientation ψ","输入方位角 ψ"));
+  if(K.W!==null){
+    const curve=arr(1440,t=>[x(t*360),y(at(K,t*360).peak)]);
+    h+=path(curve,"#ffffffd9",4.45)+path(curve,ink,1.85);
+    for(const p of [curve[0],curve[curve.length-1]])h+=circle(p,4.15,paper,ink,2);
+  }else{
+    for(const psi of K.az?[0,180,360]:[90,270]){
+      h+=line([x(psi),T],[x(psi),B],ink,1.45,"3 4");
+      h+=circle([x(psi),y(180)],5,paper,ink,2);
+    }
+  }
+  trackPlot={W,H,x,y,L,R,T,B,h};
+}
+function trackCursor(){
+  const {W,H,x,y,T,B,h}=trackPlot,xx=x(k.psi);
+  let cursor=line([xx,T],[xx,B],"#fff",3.5)+line([xx,T],[xx,B],ink,1.25);
+  if(now.shift!==null)cursor+=circle([xx,y(now.peak)],5.65,paper,ink,2.4);
+  cursor+=path([[xx-5,T-3],[xx+5,T-3],[xx,T+2]],ink,1,ink,true);
+  setSvg("carpetOver",W,H,h+cursor);
+}
+drag("track",e=>{
+  const {L,R}=trackPlot,[x]=coord("track",e);
+  setPsi(Math.round(clamp((x-L)/(R-L),0,1)*360));
+});
+let phasePlot=null;
+function drawPhase(){
+  const {W,H}=chartSize("phase"),L=31,R=W-14,T=18,B=H-37;
+  const X=c=>L+c*(R-L),Y=r=>B-r/6*(B-T);
+  const upper=arr(220,t=>[X(t),Y(kerr(t,0).imag)]);
+  const lower=arr(160,t=>{const c=star+(1-star)*t*t;return [X(c),Y(kerr(c,0).real||0)]});
+  let h=path([[L,T],[R,T],[R,B],[L,B]],"none",0,"#dfeef4",true);
+  h+=path([[L,T],...upper,[R,T]],"none",0,"#c2dfe9",true);
+  h+=path([...lower,[R,B]],"none",0,"#f1d6c6",true);
+  for(let i=0;i<=6;i++){
+    h+=line([L,Y(i)],[R,Y(i)],"#ffffffc9",1)+label([L-9,Y(i)+5],i,"num","end");
+  }
+  for(let i=0;i<=5;i++){
+    const x=X(i/5);
+    h+=line([x,T],[x,B],"#ffffffc9",1)+label([x,B+18],i?fmt(i/5,1):"0","num");
+  }
+  h+=line([X(star),T],[X(star),B],gray,1.1,"3 4");
+  h+=label([X(star),T-5],"χ∗","symbol");
+  h+=line([L,T],[L,B],gray,1.1)+line([L,B],[R,B],gray,1.1);
+  h+=label([L-16,T-6],"r","symbol");
+  h+=label([(L+R)/2,H-1],tr("Spin χ","自旋 χ"));
+  h+=path(upper,blue,2.5)+path(lower,orange,2.5);
+  h+=circle([X(star),B],4.2,paper,orange,1.8);
+  const labs=[[.24,4.55,"W = +3"],[.24,1.45,"W = +1"],[.849,.62,"W = −1"]];
+  for(const [c,r,t]of labs)h+=label([X(c),Y(r)+4],t,"key");
+  phasePlot={W,H,L,R,T,B,X,Y,h};phaseCursor();
+}
+function phaseCursor(){
+  const {X,Y,W,H,h,B,L}=phasePlot,p=[X(k.chi),Y(K.r)];
+  let cursor=line([p[0],B],p,ink,1.2,"4 3")+line([L,p[1]],p,ink,1.2,"4 3");
+  cursor+=circle(p,6.1,paper,ink,2.1)+circle(p,2.8,tint(K));
+  setSvg("phasePlot",W,H,h+cursor);
+}
+drag("phase",e=>{
+  const {L,R,T,B}=phasePlot,[x,y]=coord("phase",e);
+  k.chi=clamp(Math.round((x-L)/(R-L)*1000)/1000,0,.999);
+  const r=clamp(Math.round((B-y)/(B-T)*6000)/1000,0,6);
+  const m=kerr(k.chi,0);
+  k.weak=y>=B-2;
+  if(!k.weak){
+    const nearReal=m.real&&abs(r-m.real)<18/(B-T),nearImag=abs(r-m.imag)<18/(B-T);
+    k.r=nearReal?m.real:nearImag?m.imag:Math.max(.001,r);
+  }
+  refreshK();
+});
+
+function updateAngle(){
+  now=at(K,k.psi);
+  $("psi").value=k.psi;text("psiVal",k.psi+"°");
+  $("prev").disabled=k.psi<=0;$("next").disabled=k.psi>=360;
+  drawField(k.psi);drawPath();drawPeak();trackCursor();
+  const scale=16*K.T/51975;
+  text("kPhysical",(k.weak?"lim (r → 0)   ":"")+"k₃₃,res / (M¹⁰ℰ³ r) = "+complex(now.x*scale,now.y*scale));
+}
+function setPsi(p){
+  paused=false;
+  stopScan();
+  k.psi=clamp(p,0,360);playLabel();
+  updateAngle();
+}
+function refreshK(rebuild=false){
+  paused=false;
+  stopScan();
+  K=kerr(k.chi,k.weak?0:k.r);
+  const W=K.W,undefinedW=W===null;
+  $("kView").style.setProperty("--accent",tint(K));
+  $("chi").value=k.chi;
+  text("chiVal",k.chi===star?fmt(star,5):fmt(k.chi,3));
+  $("chi").setAttribute("aria-valuetext",fmt(k.chi,6));
+  $("radius").value=k.weak ? .001 : k.r;$("radius").disabled=k.weak;$("radius").classList.toggle("intensity",k.weak);
+  text("rVal",k.weak?"→ 0":fmt(k.r,undefinedW?5:3));
+  $("radius").setAttribute("aria-valuetext",k.weak?tr("Weak limit","弱八极场极限"):fmt(k.r,7));
+  press("slow",k.chi===.2);press("fast",k.chi===.9);press("critical",k.chi===star);
+  press("weak",k.weak);press("finite",!k.weak);
+  press("realZero",K.az&&!k.weak);press("imagZero",K.iz);press("three",W===3);
+  $("amplitude").checked=proportional();$("amplitude").disabled=undefinedW;
+  $("terms").checked=k.terms;$("drivers").hidden=!k.terms;
+  const sense=K.p===0?tr("At this spin the two mixed terms have equal magnitudes. The weak ellipse collapses.","此时两个混合项等大，弱八极场极限下的椭圆压缩为线段。"):
+    K.p<0?tr("The conjugate term is larger. In the weak limit the marked peak retreats.","共轭项较大，在弱八极场极限下，标记峰反向移动。"):
+    tr("The direct term is larger. In the weak limit the peak advances.","正向项较大，在弱八极场极限下，标记峰同向移动。");
+  text("termNote","A = "+sig(K.g,6)+",  B = "+sig(K.c,6)+",  κr² = "+sig(K.u,6)+".  "+sense+" "+
+    tr("The arrows add head to tail in the coefficient plane.","复平面上的箭头首尾相接，矢量和就是复系数。"));
+  text("net",undefinedW?tr("Two zeros","两个零点"):signed(120*W,0)+"°");
+  text("wind",undefinedW?tr("W undefined","绕数 W 无定义"):
+    "W = "+signed(W,0)+" · "+(W<0?tr("opposite turn","净转向相反"):tr("same direction","净转向相同")));
+  const comment=undefinedW?
+    (K.az?tr("The response vanishes at 0° and 180°. The scan cannot carry a marked peak through those orientations.","响应在 0° 和 180° 处消失。无法穿过这两个方向连续跟踪同一个峰。"):
+    tr("The response vanishes at 90° and 270°. No peak can be tracked through those two orientations.","响应在 90° 和 270° 处消失。无法穿过这两个方向连续跟踪同一个峰。")):
+    (W===3?tr("The coefficient winds three times. The marked peak returns to its starting point after one full revolution.","复系数绕原点三圈。标记峰转一整圈后回到起点。"):
+    W<0?tr("The ring marks one positive peak. After one scan it reaches the previous peak’s starting position, 120° clockwise.","空心圆标出一个正峰。扫描一圈后，它沿顺时针方向净移动 120°，抵达相邻峰的起点。"):
+    tr("The ring marks one positive peak. After one scan it reaches the next peak’s starting position, 120° counterclockwise.","空心圆标出一个正峰。扫描一圈后，它沿逆时针方向净移动 120°，抵达相邻峰的起点。"));
+  text("scanNote",comment);
+  text("scanHeading",undefinedW?tr("Two gaps interrupt the scan","两个零点中断峰的轨迹"):tr("Follow one peak through a full turn","跟踪同一个波峰"));
+  text("stripNote",(undefinedW?tr("Dashed lines mark zeros.","虚线标出零点。"):tr("The black curve follows the marked maximum.","黑色曲线跟踪标记峰。"))+" "+
+    (proportional()?tr("Colors use one scale for the whole scan.","整圈共用同一色标。"):tr("Each column is normalized separately.","每列分别归一化。")));
+  text("realRadius",K.real===null?tr("Requires χ > χ∗","仅在 χ > χ∗ 时存在"):"r = "+fmt(K.real,6));
+  text("realZero",K.real===null?tr("Set χ = 0.90","取 χ = 0.90"):tr("Real zero","取实轴零点"));
+  text("imagRadius","r = "+fmt(K.imag,6));
+  text("phaseNote",k.weak?tr("Weak limit along the lower edge, r → 0.","当前取下边界的弱八极场极限，r → 0。"):
+    undefinedW?tr("On a curve of zeros. W is undefined.","当前位于零点曲线上，绕数 W 无定义。"):
+    tr("Selected radius  ","当前半径为 ")+"r = "+fmt(k.r,3)+",  W = "+signed(W,0));
+  buildPath();drawCarpet();updateAngle();
+  if(rebuild||!phasePlot)drawPhase();else phaseCursor();
+}
+function playLabel(){
+  text("playText",scanFrame?tr("Pause","暂停"):paused?tr("Resume","继续扫描"):(k.psi===360?tr("Scan again","再次扫描"):tr("Scan once","扫描一圈")));
+  $("playIcon").setAttribute("d",scanFrame?"M2 1H6V13H2ZM8 1H12V13H8Z":"M2 1L13 7L2 13Z");
+}
+function stopScan(){
+  if(scanFrame)cancelAnimationFrame(scanFrame);
+  scanFrame=0;playLabel();
+}
+function scan(){
+  if(scanFrame){paused=true;stopScan();return}
+  if(!paused||k.psi===360)k.psi=0;
+  paused=false;
+  const initial=k.psi,start=performance.now();
+  let last=-1;
+  const run=t=>{
+    k.psi=Math.min(360,initial+Math.max(0,Math.floor((t-start)/40)));
+    if(k.psi!==last){updateAngle();last=k.psi}
+    if(k.psi<360)scanFrame=requestAnimationFrame(run);else stopScan();
+  };
+  scanFrame=requestAnimationFrame(run);playLabel();
+}
+function setSpin(chi){
+  k.chi=chi;
+  if(chi===star)k.weak=true;
+  refreshK();
+}
+$("play").onclick=scan;
+$("firstAngle").onclick=()=>setPsi(0);
+$("lastAngle").onclick=()=>setPsi(360);
+$("prev").onclick=()=>setPsi(k.psi-15);
+$("next").onclick=()=>setPsi(k.psi+15);
+$("resetK").onclick=()=>{k=defaultsK();refreshK()};
+$("psi").oninput=e=>setPsi(+e.target.value);
+$("chi").oninput=e=>setSpin(+e.target.value);
+$("slow").onclick=()=>setSpin(.2);
+$("fast").onclick=()=>setSpin(.9);
+$("critical").onclick=()=>setSpin(star);
+$("weak").onclick=()=>{k.weak=true;refreshK()};
+$("finite").onclick=()=>{k.weak=false;refreshK()};
+$("radius").oninput=e=>{k.r=+e.target.value;k.weak=false;refreshK()};
+$("amplitude").onchange=e=>{k.amp=e.target.checked;refreshK()};
+$("terms").onchange=e=>{k.terms=e.target.checked;refreshK()};
+$("realZero").onclick=()=>{
+  if(K.real===null){setSpin(.9);return}
+  k.r=K.real;k.weak=false;k.psi=0;refreshK();
+};
+$("imagZero").onclick=()=>{k.r=K.imag;k.weak=false;k.psi=90;refreshK()};
+$("three").onclick=()=>{k.r=Math.min(6,Math.ceil(1.25*K.imag*10)/10);k.weak=false;k.psi=0;refreshK()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&scanFrame){paused=true;stopScan()}});
+$("csv").onclick=()=>{
+  const rows=["chi,r_limit_or_ratio,psi_deg,f_over_r_re,f_over_r_im,k33res_over_M10E3r_re,k33res_over_M10E3r_im,tracked_peak_deg,tracked_shift_deg,W"];
+  const factor=16*K.T/51975;
+  for(let deg=0;deg<=360;deg++){
+    const a=at(K,deg);
+    rows.push([k.chi,K.r,deg,a.x,a.y,factor*a.x,factor*a.y,a.shift===null?"":a.peak,a.shift,K.W].join(","));
+  }
+  const link=document.createElement("a");
+  const url=URL.createObjectURL(new Blob([rows.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+  link.href=url;link.download="kerr-chi-"+k.chi.toFixed(6)+"-"+(k.weak?"weak":"r-"+k.r.toFixed(6))+".csv";
+  link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+
+function chargeChart(id,m,angle,n,isInput=false){
+  const c=[132,119],r=86;
+  const trans=v=>isInput?v:act(m.normalized,v);
+  const place=([g,e])=>[c[0]+r*g,c[1]-r*e];
+  const point=a=>place(trans([cos(a),sin(a)]));
+  const a=angle*D,redTip=place(trans([n.g,n.e])),redTail=place(trans([-n.g,-n.e]));
+  const current=point(a);
+  let h="";
+  h+=line([26,c[1]],[237,c[1]],grid,1.2)+line([c[0],15],[c[0],222],grid,1.2);
+  const channel=(id)=> (isInput?"Z":"k")+'<tspan baseline-shift="sub" font-size="75%">'+id+'</tspan>';
+  h+=label([241,124],channel("g"),"symbol","start")+label([142,17],channel("e"),"symbol","start");
+  if(isInput){
+    h+=circle(c,r,"none",ink,1.8);
+    for(let i=0;i<24;i++)h+=line(rad(...c,r+3,i*15*D),rad(...c,r+7,i*15*D),grid,1);
+  }else{
+    h+=circle(c,r,"none","#ccd7d8",1,"3 4");
+    h+=path(arr(240,t=>point(t*turn)),"#255f88",2.65,"#266d9a14",true);
+  }
+  h+=line(redTail,redTip,red,2.6);
+  if(abs(sin((angle-n.angle)*D))>1e-8){
+    h+=circle(redTip,3.35,paper,red,1.65);
+    h+=line(c,current,ink,1.7,"4 3");
+  }
+  h+=circle(c,2.8,ink,paper,.65);
+  h+=circle(current,6.7,paper,"none");
+  h+=circle(current,5.2,abs(sin((angle-n.angle)*D))<1e-8?red:ink,paper,.6);
+  $(id).innerHTML=h;
+}
+let qPlot=null;
+const heatColor=t=>[243-169*t,246-119*t,243-71*t];
+function drawHeat(){
+  const {W,H}=chartSize("threshold"),L=43,Rp=W-18,T=12,B=H-40;
+  const X=q=>L+(Rp-L)*(q+.99)/1.98,Y=rho=>T+(B-T)*(1-rho)/2;
+  const ctx=setupCanvas("heat",W,H),N=390,M=218,off=document.createElement("canvas");
+  off.width=N;off.height=M;
+  const c=off.getContext("2d"),image=c.createImageData(N,M),pixels=image.data;
+  const minimum=.55,maximum=.95;
+  text("cLow",fmt(minimum,2));text("cHigh",fmt(maximum,2));
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){
+    const q=-.99+1.98*i/(N-1),rho=1-2*j/(M-1);
+    const s=threshold(q,rho),col=heatColor(clamp((s-minimum)/(maximum-minimum),0,1));
+    const ix=(i+N*j)*4;
+    for(let n=0;n<3;n++)pixels[ix+n]=col[n];
+    pixels[ix+3]=255;
+  }
+  c.putImageData(image,0,0);ctx.drawImage(off,L,T,Rp-L,B-T);
+  ctx.strokeStyle="#35597273";ctx.lineWidth=.95;
+  // Locate level crossings within each cell. The coordinate axes are q and
+  // rho, while the red glyphs use the orthonormal physical input basis.
+  const nx=104,ny=75;
+  const samples=arr(nx,t=>arr(ny,u=>threshold(-.99+1.98*t,1-2*u)));
+  for(let level of [.6,.7,.8,.9]){
+    ctx.beginPath();
+    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
+      const v=[samples[i][j],samples[i+1][j],samples[i+1][j+1],samples[i][j+1]];
+      const sx=[i,i+1,i+1,i],sy=[j,j,j+1,j+1];let start=true;
+      for(let a=0;a<4;a++){
+        const b=(a+1)%4;
+        if((v[a]<level)===(v[b]<level))continue;
+        const f=(level-v[a])/(v[b]-v[a]),x=L+(Rp-L)*(sx[a]+f*(sx[b]-sx[a]))/nx,y=T+(B-T)*(sy[a]+f*(sy[b]-sy[a]))/ny;
+        if(start)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        start=!start;
+      }
+    }
+    ctx.stroke();
+  }
+  ctx.strokeStyle="#ae381fd6";ctx.lineWidth=1.65;ctx.lineCap="round";
+  const cols=Math.max(7,Math.floor((Rp-L)/36)),rows=Math.max(5,Math.floor((B-T)/32));
+  const size=Math.min(10,(Rp-L)/cols*.32,(B-T)/rows*.32);
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+    const q=-.99+1.98*(i+.5)/cols,rho=1-2*(j+.5)/rows;
+    const x=X(q),y=Y(rho),n=node(q,rho);
+    ctx.beginPath();ctx.moveTo(x-size*n.g,y+size*n.e);ctx.lineTo(x+size*n.g,y-size*n.e);ctx.stroke();
+  }
+  let h=line([L,T],[L,B],gray,1.1)+line([L,B],[Rp,B],gray,1.1);
+  for(let q of [-.99,-.5,0,.5,.99]){
+    h+=label([X(q),B+18],q===0?"0":fmt(q,abs(q)>.9?2:1),"num",q===-.99?"start":q===.99?"end":"middle");
+  }
+  for(let rho of [-1,-.5,0,.5,1]){
+    h+=label([L-7,Y(rho)+5],rho===0?"0":fmt(rho,abs(rho)===1?0:1),"num","end");
+  }
+  h+=label([6,14],"ρ₂","symbol","start")+label([(L+Rp)/2,H-1],tr("Charge q","电荷 q"));
+  qPlot={W,H,X,Y,L,Rp,T,B,h};heatCursor();
+}
+function heatCursor(){
+  const {W,H,X,Y,L,Rp,T,B,h}=qPlot,here=[X(qv.q),Y(qv.rho)];
+  const n=node(qv.q,qv.rho);
+  let cursor=line([L,here[1]],[Rp,here[1]],ink,1,"4 4")+line([here[0],T],[here[0],B],ink,1,"4 4");
+  cursor+=circle(here,11.4,paper,ink,2.1)+line(rad(...here,-7.6,n.angle*D),rad(...here,7.6,n.angle*D),red,2.8);
+  setSvg("heatOver",W,H,h+cursor);
+}
+function refreshQ(rebuild=false){
+  const {q,rho}=qv,n=node(q,rho);
+  if(qv.lockSpin)qv.s=n.s;
+  if(qv.lockMix)qv.angle=n.angle;
+  const {s,angle}=qv;
+  const A=matrix(q,rho,.17),B=matrix(q,rho,s),C=matrix(q,rho,.94);
+  const collapse=s===n.s,aligned=abs(sin((angle-n.angle)*D))<1e-12;
+  const v=[unit(cos(angle*D)),unit(sin(angle*D))];
+  const [g,e]=act(B.normalized,v).map(x=>unit(x,2e-14));
+  $("charge").value=q;$("rho").value=rho;$("s").value=s;$("angle").value=angle;
+  text("qVal",fmt(q,2));text("rhoVal",fmt(rho,2));text("sVal",fmt(s,collapse?6:3));
+  text("angleVal",fmt(angle,qv.lockMix?3:0)+"°");
+  $("s").setAttribute("aria-valuetext",fmt(s,8));$("angle").setAttribute("aria-valuetext",fmt(angle,5)+"°");
+  press("setStar",qv.lockSpin);press("setNull",qv.lockMix);
+  press("sample",q===.2&&rho===.5);press("neutral",q===0&&rho===0);
+  press("pureG",!qv.lockMix&&angle===0);
+  press("pureE",!qv.lockMix&&angle===90);
+  press("both",collapse&&aligned);
+  text("sStar","s∗ = "+fmt(n.s,6));text("chiStar","χ∗ = "+fmt(n.chi,6));
+  text("aSpin","s = 0.17");text("bSpin",(collapse?"s∗":"s")+" = "+fmt(s,collapse?5:3));text("cSpin","s = 0.94");
+  chargeChart("mixInput",null,angle,n,true);
+  chargeChart("ellipseA",A,angle,n);
+  chargeChart("ellipseB",B,angle,n);
+  chargeChart("ellipseC",C,angle,n);
+  const cap=m=>tr("Axis ratio  ","轴比  ")+sig(m.ratio,3);
+  text("aCaption",cap(A));text("cCaption",cap(C));
+  text("bCaption",collapse?tr("Ellipse collapses to a line","椭圆压缩为线段"):cap(B));
+  text("nullVec","("+fmt(n.g,6)+", "+fmt(n.e,6)+")");
+  text("nullRatio",abs(n.g)<1e-14?tr("Pure electric","纯电"):fmt(n.e/n.g,7));
+  text("heroRatio",abs(n.g)<1e-14?tr("pure electric","纯电"):fmt(n.e/n.g,4));
+  text("currentChi",fmt(s*sqrt(1-q*q),6));text("rank",collapse?"1 / 3":"2 / 4");
+  text("axisRatio",collapse?"0":sig(B.ratio,6));
+  const out=collapse&&aligned?tr("Both resonant moments vanish at this spin and mixture.","在这个自旋和振幅组合下，两项共振矩同时为零。"):
+    tr("Selected normalized moments ","当前归一化共振矩 ")+"("+sig(g,5)+", "+sig(e,5)+")";
+  text("qResponse",out);
+  if(rebuild||!qPlot)drawHeat();else heatCursor();
+}
+drag("mixWheel",e=>{
+  const [x,y]=coord("mixWheel",e,264,240);
+  if(hypot(x-132,y-119)<10)return;
+  qv.lockMix=false;qv.angle=Math.round(atan2(119-y,x-132)/D);refreshQ();
+});
+drag("threshold",e=>{
+  const {L,Rp,T,B}=qPlot,[x,y]=coord("threshold",e);
+  qv.q=clamp(Math.round(100*(-.99+1.98*(x-L)/(Rp-L)))/100,-.99,.99);
+  qv.rho=clamp(Math.round(100*(1-2*(y-T)/(B-T)))/100,-1,1);
+  refreshQ();
+});
+$("charge").oninput=e=>{qv.q=+e.target.value;refreshQ()};
+$("rho").oninput=e=>{qv.rho=+e.target.value;refreshQ()};
+$("s").oninput=e=>{qv.lockSpin=false;qv.s=+e.target.value;refreshQ()};
+$("angle").oninput=e=>{qv.lockMix=false;qv.angle=+e.target.value;refreshQ()};
+$("setStar").onclick=()=>{qv.lockSpin=!qv.lockSpin;refreshQ()};
+$("setNull").onclick=()=>{qv.lockMix=!qv.lockMix;refreshQ()};
+$("both").onclick=()=>{qv.lockMix=qv.lockSpin=true;refreshQ()};
+$("pureG").onclick=()=>{qv.lockMix=false;qv.angle=0;refreshQ()};
+$("pureE").onclick=()=>{qv.lockMix=false;qv.angle=90;refreshQ()};
+$("reverse").onclick=()=>{qv.q=-qv.q;qv.rho=-qv.rho;if(!qv.lockMix)qv.angle=-qv.angle;refreshQ()};
+$("sample").onclick=$("resetQ").onclick=()=>{qv=defaultsQ();refreshQ()};
+$("neutral").onclick=()=>{qv=defaultsQ();qv.q=qv.rho=0;refreshQ()};
+function show(){
+  stopScan();
+  $("qView").hidden=!charged;$("kView").hidden=charged;
+  press("viewKerr",!charged);press("viewCharge",charged);
+  if(charged)refreshQ(true);else refreshK(true);
+}
+$("viewKerr").onclick=()=>{charged=false;show()};
+$("viewCharge").onclick=()=>{charged=true;show()};
+$("english").onclick=()=>{zh=false;translate();show()};
+$("return").onclick=()=>{$("kView").scrollIntoView({block:"start"});$("psi").focus({preventScroll:true})};
+window.addEventListener("hashchange",()=>{
+  zh=location.hash==="#zh"||location.hash==="#zh-charge"||(!location.hash&&query.get("lang")==="zh");
+  closeShare();
+  if(location.hash.includes("charge"))charged=true;
+  translate();show();
+});
+$("chinese").onclick=()=>{zh=true;translate();show()};
+let resizing=0;
+window.addEventListener("resize",()=>{
+  cancelAnimationFrame(resizing);
+  resizing=requestAnimationFrame(()=>{
+    if(charged)drawHeat();else{drawCarpet();trackCursor();drawPhase()}
+  });
+});
+
+// State is reconstructed from validated parameters. No storage or history writes.
+// Special points have symbolic names so the rounded slider values are never
+// substituted for the exact threshold or either finite cancellation radius.
+const web=["https:","http:"].includes(location.protocol)&&!location.username&&!location.password;
+const param=key=>query.getAll(key).length===1?query.get(key):null;
+function parameter(key,min,max,fallback){
+  const raw=param(key);
+  if(!raw||raw.length>36||!/^-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d{1,3})?$/.test(raw))return fallback;
+  const x=Number(raw);
+  return Number.isFinite(x)&&x>=min&&x<=max?x:fallback;
+}
+function restore(){
+  if(charged){
+    qv.q=Math.round(100*parameter("q",-.99,.99,qv.q))/100;
+    qv.rho=Math.round(100*parameter("rho2",-1,1,qv.rho))/100;
+    const s=parameter("s",0,.999,null),a=parameter("alpha",-180,180,null);
+    if(s!==null){qv.s=s;qv.lockSpin=false}
+    if(a!==null){qv.angle=a;qv.lockMix=false}
+    return;
+  }
+  k.chi=param("chi")==="critical"?star:Math.round(1000*parameter("chi",0,.999,k.chi))/1000;
+  const roots=kerr(k.chi,0),rKey=param("r");
+  const r=rKey==="real"?roots.real:rKey==="imag"?roots.imag:parameter("r",.001,6,null);
+  if(r!==null){k.r=r;k.weak=false}
+  const first=rKey==="real"&&r!==null?0:rKey==="imag"?90:k.chi===star?0:k.psi;
+  k.psi=Math.round(parameter("psi",0,360,first));
+  k.amp=param("relative")==="1";k.terms=param("terms")==="1";
+}
+function shareURL(){
+  const u=new URL(location.href);
+  u.hash="";u.search="";
+  const p=u.searchParams;
+  if(zh)p.set("lang","zh");
+  if(charged){
+    p.set("view","charge");p.set("q",qv.q);p.set("rho2",qv.rho);
+    p.set("s",qv.lockSpin?"critical":qv.s);
+    p.set("alpha",qv.lockMix?"null":qv.angle);
+  }else{
+    p.set("chi",k.chi===star?"critical":k.chi);
+    p.set("r",k.weak?"weak":K.az?"real":K.iz?"imag":k.r);
+    p.set("psi",k.psi);
+    if(k.terms)p.set("terms","1");
+    if(k.amp)p.set("relative","1");
+  }
+  return u.href;
+}
+function closeShare(returnFocus=false){
+  if($("shareLine").hidden)return;
+  $("shareLine").hidden=true;
+  $("share").setAttribute("aria-expanded","false");
+  $("linkBox").value="";
+  if(returnFocus)$("share").focus();
+}
+function selectLink(){
+  $("linkBox").focus();$("linkBox").select();$("linkBox").scrollLeft=0;
+}
+$("share").hidden=!web;
+$("saveOffline").hidden=!web;
+$("share").onclick=()=>{
+  if(!web)return;
+  if(!$("shareLine").hidden){closeShare(true);return}
+  if(scanFrame){paused=true;stopScan()}
+  $("linkBox").value=shareURL();
+  $("share").setAttribute("aria-expanded","true");
+  $("shareLine").hidden=false;selectLink();
+};
+$("closeLink").onclick=()=>closeShare(true);
+$("selectLink").onclick=selectLink;
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("shareLine").hidden){e.preventDefault();closeShare(true)}
+});
+// Change the experiment before requesting a new link. The field never points
+// to an earlier set of parameters after the controls move.
+document.addEventListener("input",e=>{if(e.target.closest("main"))closeShare()});
+document.addEventListener("click",e=>{
+  if(e.target.closest("main")||e.target.closest(".section-switch,.lang"))closeShare();
+});
+document.addEventListener("pointerdown",e=>{if(e.target.closest(".drag"))closeShare()});
+restore();
+
+translate();show();
+// Read-only numerical entry points for offline regression checks.
+Object.defineProperty(window,"TidalFigure",{value:Object.freeze({kerr,at,node,matrix,star})});
+})();
+</script>
+</body>
+</html>
