@@ -1,0 +1,56 @@
+{
+  "canonical_sha256": {
+    "allwaves.json": "34cb84b815b0997f1156c55867ba61c90eaaded04c5ccbad5a22f4be6eb671c5",
+    "altresult_4_full.json": "2b0b493e494e4fbaa3a8487583f76292500577b86df20d846e1a079c0c618589",
+    "knresult_4_full.json": "cf739d9567a0b56e96ace4d898b7ebce7a22383331b6070d4c5b0a34565c2a48",
+    "massresult_4_full.json": "55c1e107560c845b38971df5c06ec545720b1e618a47c3e93762f05d13428447",
+    "missresult_4_full.json": "4d4b1206b215b4c476a5f402a17dea03ef71991777095bfb8bc6aa26b1a42670",
+    "negativeresult_4_full.json": "adc5744e5dae1e13f5552b3d2fe550818cb88519d128f3f7ad151a77dfe072eb",
+    "neutralresult_4_full.json": "7262f46cff2608097e14c845d726b69a537f175fccf009dce4a90906d7fae8dc",
+    "seedEresult_4_full.json": "76be955a30113bc213060ec603a89ce3052a08522588cf549d383b51d6619f1e",
+    "seedGresult_4_full.json": "b36332d52751bb89b062ee2f998eca70da57b1ef696abef28f1600ab3d442a64",
+    "separated.json": "53f17b112c5d27ab2af9faea9bdaaa4b5b818137da4ace457a4bc31f8850e3a1",
+    "verified.json": "62150d546e4edde935a8e4cc007808f00eec2ecdd0aea0f171360d55a2cccdf8",
+    "voltageresult_4_full.json": "ae931997c7c747eb22c679c8884696e3bbd14aac29f1ed3bec6fe67dfcf07456"
+  },
+  "channel": {
+    "coefficients": {
+      "AGGG": "6272/2145",
+      "AGGV": "544/143",
+      "AGVG": "-8/15",
+      "AGVV": "32/33",
+      "AVVG": "-808/715",
+      "AVVV": "-1088/2145",
+      "BGGG": "1568/715",
+      "BGGV": "408/143",
+      "BGVG": "-266/195",
+      "BGVV": "-304/2145",
+      "BVGG": "188/195",
+      "BVGV": "1864/2145",
+      "BVVG": "-606/715",
+      "BVVV": "-272/715"
+    },
+    "matrix_entries": 24,
+    "monomials": 14,
+    "projections": 56
+  },
+  "electric": {
+    "correct_settings": 8,
+    "degree_range": [
+      3,
+      9
+    ],
+    "negative_controls": 1,
+    "ordinary_entries": 126,
+    "spin_order": 4,
+    "wrong_dipole_residual": {
+      "e": "-4096*t*u**4/1010625 - 2048*u**4/654885 + 2048*u**2/9095625",
+      "g": "8192*t*u**4/3031875 - 1482496*u**4/136434375 - 4096*u**2/27286875"
+    }
+  },
+  "versions": {
+    "python": "3.12.13",
+    "python-flint": "0.9.0",
+    "sympy": "1.14.0"
+  }
+}

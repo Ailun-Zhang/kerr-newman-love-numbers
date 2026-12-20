@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: software
 message: "Please cite the accompanying Letter and the code version you used."
 title: "Cubic Love Numbers of Kerr-Newman Black Holes — code and data"
-version: "0.2.0"
+version: "0.3.0"
 authors:
   - family-names: Zhang
     given-names: Alan
@@ -10,7 +10,7 @@ authors:
 license: MIT
 repository-code: "https://github.com/Ailun-Zhang/kerr-newman-love-numbers"
 url: "https://ailun-zhang.github.io/kerr-newman-love-numbers/"
-date-released: "2026-12-15"
+date-released: "2026-12-20"
 preferred-citation:
   type: unpublished
   title: "Cubic Love Numbers of Kerr-Newman Black Holes"

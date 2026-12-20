@@ -1,6 +1,6 @@
 # Cubic Love Numbers of Kerr–Newman Black Holes
 
-**Alan Zhang** · [Preprint](https://doi.org/10.5281/zenodo.25248655) · [Code and data v0.2.0](https://github.com/Ailun-Zhang/kerr-newman-love-numbers/releases/tag/v0.2.0)
+**Alan Zhang** · [Preprint](https://doi.org/10.5281/zenodo.25248655) · [Code and data v0.3.0](https://github.com/Ailun-Zhang/kerr-newman-love-numbers/releases/tag/v0.3.0)
 
 **[Open the interactive figures](https://ailun-zhang.github.io/kerr-newman-love-numbers/)**  ·  [中文版](https://ailun-zhang.github.io/kerr-newman-love-numbers/?lang=zh)  ·  [Charged example](https://ailun-zhang.github.io/kerr-newman-love-numbers/?view=charge&q=0.2&rho2=0.5&s=critical&alpha=null)
 
@@ -15,6 +15,26 @@ Start with a [high-spin scan](https://ailun-zhang.github.io/kerr-newman-love-num
 The normalized display tracks a peak even when the signal is small. Choose **Keep relative amplitudes** to compare strengths over a scan. At a spin 0.01 on either side of the threshold the smallest amplitude is about 0.8% of the largest in the weak-octupole limit.
 
 The links open GitHub Pages. **Share view** gives a link to the current experiment. **Download offline HTML** saves the entire explorer. For an archived copy, open **docs/index.html** directly in a browser. No installation, server or internet connection is needed. See [the controls, conventions and checks](explorer_checks/README.md).
+
+## From a stationary response to a measurement
+
+Open the [pulse prediction](https://ailun-zhang.github.io/kerr-newman-love-numbers/?chi=critical&r=weak&psi=0#pulse) to see how an independently calibrated quadrupole predicts the sign of the aligned octupole. This comparison uses the mixed cubic moment at zero charge. It is independent of the finite octupole amplitude chosen in the winding diagram.
+
+The [ordinary moments](ordinary_moments/README.md) directory reconstructs the finite in-phase moment from raw growing logarithms on specified spheres. It also contains an independent field calculation through fourth order in spin. For a first exact example run
+
+~~~sh
+python -B ordinary_moments/raw.py --exact
+python -B ordinary_moments/check_examples.py
+~~~
+
+The same mass growth coefficient in the 33 channel can produce a different ordinary moment if the current input at 43 changes. The two example vectors isolate that effect. The finite-moment calculation uses the centering and lower-field conventions of the revised Letter.
+
+## Related papers
+
+| Study | Preprint | Code |
+|---|---|---|
+| A Radiative Null Test for Cubic Love Numbers of Kerr Black Holes | [Zenodo](https://doi.org/10.5281/zenodo.25456386) | [GitHub](https://github.com/Ailun-Zhang/kerr-love-number-pulses) |
+| Probing Cubic Love Numbers through Black Hole Absorption | [Zenodo](https://doi.org/10.5281/zenodo.25456419) | [GitHub](https://github.com/Ailun-Zhang/kerr-love-number-inspirals) |
 
 ## Quick start
 
@@ -95,7 +115,7 @@ The expected result is **{"PASS", 33}**.
 
 ## Citation and license
 
-Please cite the preprint and the version of this package you used. The [Zenodo record](https://doi.org/10.5281/zenodo.25248655) archives the paper, its LaTeX source and the v0.2.0 code snapshot together. [CITATION.cff](CITATION.cff) points to the preprint as the preferred citation. The source code and documentation are released under the [MIT license](LICENSE).
+Please cite the preprint and the version of this package you used. The [Zenodo record](https://doi.org/10.5281/zenodo.25248655) archives the paper, its LaTeX source and the v0.3.0 code snapshot together. [CITATION.cff](CITATION.cff) points to the preprint as the preferred citation. The software and its documentation are released under the [MIT license](LICENSE). The article, original data and scientific figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Prior releases retain their original terms.
 
 ~~~bibtex
 @misc{ZhangKerrNewmanLetter,
@@ -110,7 +130,7 @@ Please cite the preprint and the version of this package you used. The [Zenodo r
   author  = {Zhang, Alan},
   title   = {Cubic Love Numbers of Kerr-Newman Black Holes: Code and Data},
   year    = {2026},
-  version = {0.2.0},
-  url = {https://github.com/Ailun-Zhang/kerr-newman-love-numbers/releases/tag/v0.2.0}
+  version = {0.3.0},
+  url = {https://github.com/Ailun-Zhang/kerr-newman-love-numbers/releases/tag/v0.3.0}
 }
 ~~~

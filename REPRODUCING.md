@@ -106,3 +106,15 @@ The additional specialist programs are in the individual directories. Examples i
 The static reference numbers follow [Bucciotti](https://arxiv.org/abs/2611.25059), [Zhang](https://arxiv.org/abs/2612.01349) and [Parra-Martinez and Podo](https://arxiv.org/abs/2612.04246). The charged response is compared with [Chakraborty, Katagiri, Pani and Shi](https://arxiv.org/abs/2610.17179). Where the numerical normalization uses the earlier [Reissner–Nordström code](https://github.com/Ailun-Zhang/cubic-love-numbers), the exact evaluation is included. The standard and full commands do not fetch a remote checkout. The optional **--prior** switches in [cubic](cubic/README.md), [four_dimensions](four_dimensions/README.md) and [low_modes](low_modes/README.md) rerun the static part using a local copy supplied by the reader.
 
 The manifest covers all distributed files except itself. Keep line endings unchanged. Virtual environments, cache directories and **generated/** are ignored, so all documented root-level commands leave the manifest valid.
+
+
+## Ordinary moments on specified spheres
+
+Follow [the field protocol](ordinary_moments/README.md) using the dependencies in that directory in a separate environment. From the ordinary_moments directory, run the following commands with a previously unused output directory outside the distribution.
+
+~~~sh
+python -B reproduce.py --output ../../kn-field-records
+python -B check_fields.py ../../kn-field-records
+~~~
+
+The extra calculation checks 14 mixed monomials at degree five and 126 ordinary entries through fourth order in spin. One of the nine input settings changes the dipole on purpose. It must disagree with the compensated prediction. See the [reference comparison](ordinary_moments/VALIDATION.md) for the exact inputs, outputs and scope of this check.

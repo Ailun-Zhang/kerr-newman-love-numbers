@@ -453,13 +453,40 @@ footer p {max-width:89ch}
   #shareLine button {padding:.34rem .45rem}
 }
 @media print {#share,.lang,#shareLine,.foot-links {display:none}}
+
+#pulse {order:7;border-top:1px solid var(--rule);padding:1.7rem 0;scroll-margin-top:1rem;break-inside:avoid;display:grid;gap:clamp(1rem,3.2vw,3rem);grid-template-columns:minmax(0,4fr) minmax(0,5fr);align-items:center}
+#pulse h2{font:normal clamp(1.55rem,2.4vw,2rem)/1.13 var(--serif);margin:.3rem 0 .7rem;color:var(--ink)}
+#pulse p{max-width:64ch;font-size:.97rem;color:var(--muted)}
+#pulse .pulseLabel{font-size:.8rem;letter-spacing:.065em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+#pulse a,.relatedNotes a{color:var(--cold);text-decoration:underline;text-underline-offset:3px}
+#pulse .values{display:flex;justify-content:space-between;gap:.4rem;align-items:baseline;margin:.9rem 0 .25rem;flex-wrap:wrap}
+#pulse .values label,#pulse .values output{font-size:1.19rem;font-family:var(--math)}
+#pulse .values output{font-weight:600}
+#pulse .values #spinOut{font-size:1.05rem;font-weight:400;color:var(--muted)}
+#pulse #quadControl {width:100%;margin:0;display:block;min-height:35px;cursor:pointer}
+#pulse .choices{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 .9rem}
+#pulse .choices button{min-width:5em}
+#pulse .choices button[aria-pressed=true]{background-color:var(--ink);color:white}
+#pulse .legendPulse{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:.3rem 1.65rem;font-size:.9rem}
+#pulse .legendPulse span:before{content:"";display:inline-block;vertical-align:middle;width:1.8rem;border-top:2px solid var(--cold);margin-right:.5rem}
+#pulse .legendPulse span+span:before{border-top:2px dashed #966220}
+#pulse .legendPulse output{font-family:var(--math);font-weight:bold;color:var(--cold);padding-left:.32rem}
+#pulseChart {width:100%;height:auto;display:block;overflow:visible}
+#pulse figcaption{font-size:.86rem;line-height:1.4;color:var(--muted);max-width:75ch;margin:auto}
+#pulse .lit{font-size:.9rem;line-height:1.5}
+.relatedNotes{margin:1.2rem auto 0;border-block:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,4rem);padding:1.15rem 0}
+.relatedNotes h3{margin:0 0 .4rem;font:normal 1.32rem/1.18 var(--serif)}
+.relatedNotes p{font-size:.91rem;color:var(--muted);max-width:68ch}
+@media(max-width:820px){#pulse,.relatedNotes{grid-template-columns:minmax(0,1fr)}#pulse .choices button{font-size:.91rem}#pulse p{max-width:none}#pulse .choices{margin-bottom:.55rem}}
+@media(max-width:470px){#pulse .legendPulse{justify-content:flex-start;gap:.4rem .9rem;font-size:.85rem}#pulse .choices button{min-width:4rem;padding:.4rem .59rem}#pulse .choices{gap:.3rem}#pulse .legendPulse span:before{width:1.25rem}#pulse .values label,#pulse .values output{font-size:1.06rem}}
+
 </style>
 </head>
 <body>
 <header>
   <div class="byline">
     <div class="paper-title" lang="en">Cubic Love Numbers of Kerr–Newman Black Holes</div>
-    <span>Alan Zhang</span> <span class="sep" aria-hidden="true">·</span> <span data-zh="交互图解">Interactive figures</span> <span class="sep" aria-hidden="true">·</span> v0.2.0
+    <span>Alan Zhang</span> <span class="sep" aria-hidden="true">·</span> <span data-zh="交互图解">Interactive figures</span> <span class="sep" aria-hidden="true">·</span> v0.3.0
   </div>
   <nav class="section-switch" aria-label="Experiments" data-label-zh="选择实验">
     <button id="viewKerr" aria-controls="kView" aria-pressed="true"><small data-zh="图 1–2">Figs. 1–2</small>Kerr</button>
@@ -617,6 +644,33 @@ footer p {max-width:89ch}
       <button id="return" class="download" data-zh="查看所选响应 ↑">See selected response ↑</button>
     </div>
   </div>
+  <section id="pulse" aria-labelledby="pulseTitle">
+    <div>
+      <div class="pulseLabel" data-zh="独立检验 · 克尔黑洞">Independent test · Kerr</div>
+      <h2 id="pulseTitle" data-zh="先用四极场预言反号">Predict the reversal with a quadrupole</h2>
+      <p data-zh="调节标定后的四极振幅比，预测相同自旋下两次缓脉冲的波形。到达临界值时，对齐的领先信号消失。转动潮汐后，信号仍然存在。">Vary the calibrated quadrupole ratio to predict two slow pulses at the same spin. At the reversal the leading aligned signal vanishes. The rotated signal survives.</p>
+      <div class="values">
+        <label for="quadControl"><span data-zh="四极读数">Quadrupole</span> <i>|Q</i><sub>22</sub>| = <output id="quadOut" for="quadControl"></output></label>
+        <output id="spinOut" for="quadControl"></output>
+      </div>
+      <input type="range" id="quadControl" min="0" step="0.01" max="19.82" value="0">
+      <div class="choices">
+        <button type="button" id="pulseSmall" data-zh="低自旋">Low spin</button>
+        <button type="button" id="pulseZero" data-zh="取反号点">At reversal</button>
+        <button type="button" id="pulseLarge" data-zh="高自旋">High spin</button>
+      </div>
+      <p class="lit" data-zh="这里取四极场二次、八极场一次的混合项，与上方设置的八极振幅比无关。短脉冲可能给出相反的符号。">Only the term quadratic in the quadrupole and linear in the octupole enters here, independent of the amplitude ratio above. A short pulse can give the wrong sign.</p>
+    </div>
+    <figure>
+      <div class="legendPulse">
+        <span><b data-zh="对齐">Aligned</b> <output id="pulseOut" aria-live="polite"></output></span>
+        <span data-zh="转动后　−1">Rotated　−1</span>
+      </div>
+      <svg viewBox="0 0 540 245" id="pulseChart" role="img"></svg>
+      <figcaption data-zh="图示领先的三阶正偏振，用同一个转动脉冲峰值归一化。两次实验的角度 (α, ψ) 分别为 (0°, 0°) 与 (30°, 90°)。零自旋端点取连续极限。">Leading cubic plus polarization in units of the rotated peak. The two settings (α, ψ) are (0°, 0°) and (30°, 90°). The endpoint at zero spin denotes a limit.</figcaption>
+    </figure>
+  </section>
+
   <details id="kDetails">
     <summary data-zh="计算公式、符号与归一化">Equations, signs and normalization</summary>
     <div class="eqgrid">
@@ -777,9 +831,18 @@ footer p {max-width:89ch}
     </div>
   </details>
 </section>
+<section class="relatedNotes" aria-label="Companion preprints" data-label-zh="配套预印本">
+  <div><h3><a href="https://doi.org/10.5281/zenodo.25456386" target="_blank" rel="noopener noreferrer" data-zh="受控脉冲与辐射零点 ↗">A radiative null test ↗</a></h3>
+    <p data-zh="先标定外部源，再从出射曲率读出有限三阶矩。比较两种取向可检验波形的零点。">Calibrate the exterior source, then recover a finite cubic moment from outgoing curvature. Two orientations test the predicted zero.</p>
+  </div>
+  <div><h3><a href="https://doi.org/10.5281/zenodo.25456419" target="_blank" rel="noopener noreferrer" data-zh="从伴星轨道推断三阶响应 ↗">What an inspiral can tell us ↗</a></h3>
+    <p data-zh="伴星轨道约束线性吸收，从而预言两个三阶对数响应的组合。微弱的早期谐波有时比最强的谐波更能区分模型。">The orbit probes linear absorption, which predicts a combination of two cubic logarithms. Faint early harmonics can help distinguish two responses.</p>
+  </div>
+</section>
+
 </main>
 <footer>
-  <p data-zh="图中仅展示指定定常潮汐在单位幂径向归一化下的三阶共振贡献。完整的保守耦合还需指定匹配方案。推算双星波形还需加入轨道运动和辐射。">These figures isolate the cubic resonant contribution for the specified stationary tides in the unit-power radial convention. A total conservative coupling requires a matching prescription. A binary waveform also requires orbital dynamics and radiation.</p>
+  <p data-zh="方位扫描比较指定球面上一系列独立的定常潮汐。脉冲比较采用标定源的缓变极限。双星波形还需考虑轨道运动和辐射。">The orientation scans compare separate stationary tides on prescribed spheres. The pulse comparison uses a calibrated source in the slow limit. A binary waveform also requires orbital dynamics and radiation.</p>
   <div class="foot-links">
     <a href="https://doi.org/10.5281/zenodo.25248655" target="_blank" rel="noopener noreferrer" data-zh="论文与补充材料 ↗">Paper and supplement ↗</a>
     <a href="https://github.com/Ailun-Zhang/kerr-newman-love-numbers" target="_blank" rel="noopener noreferrer" data-zh="GitHub 源代码 ↗">Source on GitHub ↗</a>
@@ -1231,6 +1294,7 @@ function refreshK(rebuild=false){
   paused=false;
   stopScan();
   K=kerr(k.chi,k.weak?0:k.r);
+  pulseChart();
   const W=K.W,undefinedW=W===null;
   $("kView").style.setProperty("--accent",tint(K));
   $("chi").value=k.chi;
@@ -1292,6 +1356,68 @@ function scan(){
   };
   scanFrame=requestAnimationFrame(run);playLabel();
 }
+// Equations (9), (15), (39) and (41) of the pulse paper, in the slow limit.
+// The two real readings are C and -D. Only the mixed cubic term is used.
+function pulseQ(chi) {
+  if(chi===0)return 0;
+  return 512*PI/81*chi*chi/Math.tanh(turn*chi/sqrt(1-chi*chi));
+}
+function fromPulse(a) {
+  if(a<=0)return 0;
+  if(a>=pulseQ(.999))return .999;
+  if(a===pulseQ(star))return star;
+  let l=0,h=.999;
+  for(let i=0;i<55;i++){
+    const m=(l+h)/2;
+    if(pulseQ(m)<a)l=m;else h=m;
+  }
+  return (l+h)/2;
+}
+function pulseThird(v) {
+  if(abs(v)>=1)return 0;
+  const y=v*v;
+  return Math.exp(-4*y/(1-y))*32*v*(3-y-15*y*y-3*y*y*y)/(1-y)**6;
+}
+const samples=Array.from({length:1001},(_,i)=>pulseThird((i-500)/500));
+const referencePeak=Math.max(...samples.map(v=>abs(v)));
+function pulsePredict(chi) {
+  return chi===star?0:(56-179*chi*chi)/(28+707*chi*chi);
+}
+function pulseChart(){
+  const chi=k.chi, q=pulseQ(chi), ratio=pulsePredict(chi);
+  text("quadOut",fmt(q,4)); text("spinOut","χ = "+fmt(chi,5));
+  text("pulseOut","C/D = "+(ratio===0?"0":signed(ratio,4)));
+  const el=$("quadControl"),svg=$("pulseChart");
+  el.value=q;el.setAttribute("aria-valuetext",fmt(q,5));
+  press("pulseSmall",chi===.2);press("pulseZero",chi===star);press("pulseLarge",chi===.9);
+  const small=window.innerWidth<570;
+  const w=small?378:540, h=small?212:245, left=small?43:52, right=w-15, mid=(h-36)/2, tick=small?13:15;
+  const X=v=>left+(v+1)*(right-left)/2, Y=y=>mid-y*(mid-10)/2.08;
+  const word=(x,y,str,size=tick,attr='')=>'<text x="'+x+'" y="'+y+'" fill="'+ink+'" font-size="'+size+'" text-anchor="middle" font-family="Cambria,Georgia,serif" '+attr+'>'+str+'</text>';
+  let g="";
+  for(const yy of [-2,-1,0,1,2]){
+     g+=line([left,Y(yy)],[right,Y(yy)],yy===0?"#758891":"#dce2df",yy===0?1.1:.75);
+     g+=word(left-13,Y(yy)+4,yy<0?"−"+(-yy):yy);
+  }
+  for(const xx of [-1,-.5,0,.5,1]) {
+     g+=line([X(xx),Y(-2)],[X(xx),Y(-2)+4],gray,.8);
+     g+=word(X(xx),Y(-2)+18,xx<0?"−"+(-xx):xx);
+  }
+  g+=line([left,Y(-2)],[left,Y(2)],gray,.9);
+  g+=line([X(0),Y(-2)],[X(0),Y(2)],grid,.9,"2 4");
+  const trace=(s,c,stroke,dash)=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+stroke+'" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="'+dash+'" points="'+samples.map((val,i)=>pt([X((i-500)/500),Y(s*val/referencePeak)])).join(' ')+'"/>';
+  g+=trace(ratio,blue,2.4,"none")+trace(-1,"#966220",1.9,"6 4");
+  g+=word((left+right)/2,h-4,tr("Retarded time  u/L","推迟时间  u/L"));
+  g+=word(0,0,tr("Scaled strain","归一化应变"),tick,'transform="translate(14 '+mid+') rotate(-90)"');
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  svg.innerHTML=g;
+  svg.setAttribute("aria-label",tr("Aligned and rotated leading plus strain. The aligned coefficient in units of D is ","对齐和转动两种实验的领先正偏振。对齐系数与 D 的比为 ")+fmt(ratio,5));
+}
+$("quadControl").oninput=e=>setSpin(fromPulse(+e.target.value));
+$("pulseSmall").onclick=()=>setSpin(.2);
+$("pulseZero").onclick=()=>setSpin(star);
+$("pulseLarge").onclick=()=>setSpin(.9);
+
 function setSpin(chi){
   k.chi=chi;
   if(chi===star)k.weak=true;
@@ -1505,6 +1631,7 @@ let resizing=0;
 window.addEventListener("resize",()=>{
   cancelAnimationFrame(resizing);
   resizing=requestAnimationFrame(()=>{
+    if(!charged)pulseChart();
     if(charged)drawHeat();else{drawCarpet();trackCursor();drawPhase()}
   });
 });
@@ -1530,6 +1657,8 @@ function restore(){
     return;
   }
   k.chi=param("chi")==="critical"?star:Math.round(1000*parameter("chi",0,.999,k.chi))/1000;
+  const q22=parameter("q22",0,pulseQ(.999),null);
+  if(q22!==null)k.chi=fromPulse(q22);
   const roots=kerr(k.chi,0),rKey=param("r");
   const r=rKey==="real"?roots.real:rKey==="imag"?roots.imag:parameter("r",.001,6,null);
   if(r!==null){k.r=r;k.weak=false}
@@ -1548,6 +1677,8 @@ function shareURL(){
     p.set("alpha",qv.lockMix?"null":qv.angle);
   }else{
     p.set("chi",k.chi===star?"critical":k.chi);
+    if(k.chi!==star && k.chi!==Math.round(k.chi*1000)/1000)p.set("q22",pulseQ(k.chi).toPrecision(15));
+    if(location.hash==="#pulse")u.hash="pulse";
     p.set("r",k.weak?"weak":K.az?"real":K.iz?"imag":k.r);
     p.set("psi",k.psi);
     if(k.terms)p.set("terms","1");
@@ -1590,8 +1721,9 @@ document.addEventListener("pointerdown",e=>{if(e.target.closest(".drag"))closeSh
 restore();
 
 translate();show();
+if(!charged && location.hash==="#pulse")requestAnimationFrame(()=>$("pulse").scrollIntoView({block:"start"}));
 // Read-only numerical entry points for offline regression checks.
-Object.defineProperty(window,"TidalFigure",{value:Object.freeze({kerr,at,node,matrix,star})});
+Object.defineProperty(window,"TidalFigure",{value:Object.freeze({kerr,at,node,matrix,star,pulseQ,fromPulse,pulsePredict,pulseThird})});
 })();
 </script>
 </body>
